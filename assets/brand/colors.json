@@ -1,0 +1,25 @@
+{
+  "ground": "#0E0E0E",
+  "surface": "#262626",
+  "text": "#FFFFFF",
+  "textSecondary": "#A6A6A6",
+  "pink": "#AB4A81",
+  "logoMint": "#C0DEDC",
+  "logoOutline": "#75A09C",
+  "logoGroundTop": "#1F1F1F",
+  "logoGroundBottom": "#0E0E0E",
+  "amber": "#F2BF3A",
+  "highlight": "#FBC65B",
+  "pinkText": "#E08BBB",
+  "pinkHover": "#B04F86",
+  "pinkPressed": "#963F6E",
+  "onPink": "#FFFFFF",
+  "surfaceElevated": "#303030",
+  "error": "#FF7B72",
+  "success": "#43CDCA",
+  "warning": "#F2BF3A",
+  "spiralKnights": {
+    "gold": "#FFC134",
+    "teal": "#43CDCA"
+  }
+}

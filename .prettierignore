@@ -1,0 +1,10 @@
+# The design kit is copied unedited from taste-skill; only the site's own files are formatted.
+assets/*
+!assets/site.css
+!assets/site.js
+.taste-skill/
+*.svg
+*.webp
+*.png
+*.jpg
+sitemap.xml

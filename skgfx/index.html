@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>skgfx: graphics enhancements for Spiral Knights</title>
+    <meta
+      name="description"
+      content="skgfx adds render scale, contrast-adaptive sharpening, a sharp HUD and an FPS counter to Spiral Knights on Android, iOS and desktop."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="skgfx: graphics enhancements for Spiral Knights" />
+    <meta
+      property="og:description"
+      content="skgfx adds render scale, contrast-adaptive sharpening, a sharp HUD and an FPS counter to Spiral Knights on Android, iOS and desktop."
+    />
+    <meta property="og:image" content="https://skonstruct.github.io/share.jpg" />
+    <meta property="og:url" content="https://skonstruct.github.io/skgfx/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0e0e0e" />
+    <link rel="canonical" href="https://skonstruct.github.io/skgfx/" />
+    <meta name="site-kind" content="gaming" />
+    <meta name="page-type" content="software" />
+    <link rel="preload" href="../assets/fonts/urbanist-latin-400-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="../assets/system.css" />
+    <link rel="stylesheet" href="../assets/ui/cards.css" />
+    <link rel="stylesheet" href="../assets/motion/motion.css" />
+    <link rel="stylesheet" href="../assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="../assets/layout/layout.css" />
+    <link rel="stylesheet" href="../assets/icons/icon.css" />
+    <style>
+      :root {
+        --p-bg: #0e0e0e;
+        --p-surface: #262626;
+        --p-ink: #ffffff;
+        --p-muted: #a6a6a6;
+        --p-accent: #ab4a81;
+        --p-accent-ink: #ffffff;
+        --p-action: #ab4a81;
+        --p-action-ink: #ffffff;
+        --p-inv-bg: #ffffff;
+        --p-inv-surface: #e8e8e8;
+        --p-inv-ink: #000000;
+        --p-inv-muted: #424242;
+        --p-inv-accent: #ab4a81;
+        --p-inv-accent-ink: #ffffff;
+        --p-inv-action: #ab4a81;
+        --p-inv-action-ink: #ffffff;
+        --font-display: 'Urbanist', system-ui, sans-serif;
+        --font-text: 'Urbanist', system-ui, sans-serif;
+        --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --display-weight: 500;
+        --display-tracking: -0.03em;
+        --display-tracking-xl: -0.04em;
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/diagrams/diagram.css" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <script>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    <script src="../assets/backgrounds/backgrounds.js"></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Skip to content</a>
+        <a class="nav__logo" aria-label="SKonstruct" href="../"
+          ><img src="../assets/img/logo.svg" alt="" width="17" height="24" /><span class="nav__name"
+            >SKonstruct</span
+          ></a
+        >
+        <nav class="nav__links" aria-label="Main">
+          <div class="nav__item">
+            <a class="nav__link" href="../#launchers"
+              >Launchers
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M3 4.5l3 3 3-3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+            <div class="nav__menu">
+              <div class="wrap grid">
+                <a class="menu-card span-4" href="../skapsule/">
+                  <div class="panel">
+                    <img
+                      class="frame__img"
+                      src="../assets/img/camp.webp"
+                      alt="A Spiral Knights camp at night around a fire"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="t-card">SKapsule</span>
+                  <span class="t-small muted">Spiral Knights on Android and iOS</span>
+                </a>
+                <a class="menu-card span-4" href="../skradle/">
+                  <div class="panel">
+                    <img
+                      class="frame__img"
+                      src="../assets/img/skradle-home-dark.webp"
+                      alt="The SKradle home page with the launch card and news"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="t-card">SKradle</span>
+                  <span class="t-small muted">A launcher for Windows, macOS and Linux</span>
+                </a>
+                <a class="menu-card span-4" href="../skgfx/">
+                  <div class="panel">
+                    <img
+                      class="frame__img"
+                      src="../assets/img/gremlin.webp"
+                      alt="A gremlin with goggles in a snowy level"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="t-card">skgfx</span>
+                  <span class="t-small muted">Render scale and sharpening for each launcher</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="nav__item"><a class="nav__link" href="../downloads/">Downloads</a></div>
+          <div class="nav__item"><a class="nav__link" href="../faq/">Questions</a></div>
+          <div class="nav__item"><a class="nav__link" href="../brand/">Brand</a></div>
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--primary" href="../#install">Download SKapsule</a>
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+        <div class="wrap">
+          <div class="hero-text hero__in">
+            <div>
+              <h1 id="hero-h">Graphics enhancements for Spiral Knights</h1>
+              <p class="hero__lead">
+                skgfx adds render scale, contrast-adaptive sharpening, a sharp HUD and an FPS counter. The Android and
+                iOS apps and SKradle share it.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="https://github.com/SKonstruct/skgfx"
+                  >See skgfx on GitHub<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                    <path class="m-arrow__stem" d="M1 6h8" />
+                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a
+                ><a class="btn btn--secondary" href="#use">See how to use it</a>
+              </div>
+            </div>
+            <dl class="hero__facts">
+              <div>
+                <dt>Mobile</dt>
+                <dd>Android and iOS, through gl4es</dd>
+              </div>
+              <div>
+                <dt>Desktop</dt>
+                <dd>A Java agent, Java 24 or newer</dd>
+              </div>
+              <div>
+                <dt>Experimental</dt>
+                <dd>Frame generation, shader effects</dd>
+              </div>
+              <div>
+                <dt>Licence</dt>
+                <dd>MIT</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="features" aria-labelledby="features-h" style="--hm: 2">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="features-h">What skgfx changes. <span class="muted">One pipeline, two platforms.</span></h2>
+          </div>
+          <div class="grid grid--top">
+            <div class="span-5 stack-5">
+              <p class="t-lead">
+                The game draws to an off-screen target. skgfx scales it, sharpens it and presents it.
+              </p>
+              <ul class="rows">
+                <li>
+                  <span class="rows__name">Render scale</span>
+                  <p>Draw fewer pixels and scale up.</p>
+                </li>
+                <li>
+                  <span class="rows__name">Sharpening</span>
+                  <p>Contrast-adaptive, from 0 to 100%.</p>
+                </li>
+                <li>
+                  <span class="rows__name">Sharp HUD</span>
+                  <p>Draws the HUD at the screen's full resolution.</p>
+                </li>
+                <li>
+                  <span class="rows__name">FPS counter</span>
+                  <p>On by default on mobile.</p>
+                </li>
+                <li>
+                  <span class="rows__name">Shader effects</span>
+                  <p>Experimental: ambient occlusion, bloom and colour grading.</p>
+                </li>
+              </ul>
+            </div>
+            <div class="card card--row span-7 start-6">
+              <div class="panel">
+                <div class="dg" data-diagram data-ground="dark">
+                  <script type="application/json">
+                    {
+                      "layout": "lanes",
+                      "curve": "curve",
+                      "alt": "The game frame goes through skgfx, which applies render scale, sharpening and a sharp HUD, and reaches the screen.",
+                      "input": { "label": "Frame" },
+                      "core": { "label": "skgfx", "icon": "ui:sliders-horizontal" },
+                      "lanes": [
+                        { "label": "Scale", "done": true },
+                        { "label": "Sharpen", "done": true },
+                        { "label": "HUD", "done": true }
+                      ],
+                      "output": { "label": "Screen", "done": true }
+                    }
+                  </script>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="platforms" aria-labelledby="platforms-h" style="--hm: 2">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="platforms-h">
+              One idea, two implementations. <span class="muted">Both fall back to plain calls if anything fails.</span>
+            </h2>
+          </div>
+          <div class="grid">
+            <article class="card card--row card--open span-6">
+              <h3>On Android and iOS</h3>
+              <p>
+                A C present pass compiled into the app. It runs on OpenGL ES through gl4es and is the single source for
+                both apps.
+              </p>
+              <div class="panel">
+                <img
+                  class="frame__img"
+                  src="../assets/img/cradle.webp"
+                  alt="A grassy floating island above a dark drop"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights Cradle"
+                />
+              </div>
+            </article>
+            <article class="card card--row card--open span-6">
+              <h3>On desktop</h3>
+              <p>
+                A Java agent that rewrites a few stable LWJGL calls, so the game renders off-screen. It keeps working
+                across game updates.
+              </p>
+              <div class="panel">
+                <img
+                  class="frame__img"
+                  src="../assets/img/skylark.webp"
+                  alt="The Skylark, a Spiral Knights airship, flying past a planet"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights airship"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="use" aria-labelledby="use-h" style="--hm: 2">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="use-h">Use the desktop agent. <span class="muted">SKradle does this for you.</span></h2>
+          </div>
+          <div class="grid grid--top">
+            <div class="span-5 stack-5">
+              <p class="t-lead">
+                Add the agent and the properties you want to the game's JVM arguments. It needs Java 24 or newer.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--secondary" href="https://github.com/SKonstruct/skgfx/releases/latest"
+                  >Get skgfx-agent.jar</a
+                >
+              </div>
+            </div>
+            <div class="span-7 start-6">
+              <pre class="code"><code>-javaagent:/path/to/skgfx-agent.jar
+-Dskgfx.scale=1.5
+-Dskgfx.sharpen=0.4</code></pre>
+              <p class="t-small muted">
+                Each release publishes the jar, a SHA256SUMS.txt file and the settings schema.
+              </p>
+              <div class="panel" style="--p-h: 300px">
+                <img
+                  class="frame__img"
+                  src="../assets/img/training.webp"
+                  alt="A training hall with a blue bird on a ledge"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights training hall"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+      <div class="wrap">
+        <div class="closing__cta close--word">
+          <div class="section-head--split">
+            <div>
+              <h2 id="close-h">Download SKapsule</h2>
+              <p class="t-lead">Free and open source for Android and iOS.</p>
+            </div>
+            <a class="btn btn--primary" href="../#install"
+              >Download SKapsule<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="m-arrow__stem" d="M1 6h8" />
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg
+            ></a>
+          </div>
+          <p class="close__word" aria-hidden="true">SKonstruct</p>
+        </div>
+        <div class="closing__links">
+          <div class="grid">
+            <div class="span-4 stack-4">
+              <a class="nav__logo" aria-label="SKonstruct" href="../"
+                ><img src="../assets/img/logo.svg" alt="" width="17" height="24" /><span class="nav__name"
+                  >SKonstruct</span
+                ></a
+              >
+              <p class="footer__lede">Launchers for Spiral Knights.</p>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Launchers</h3>
+              <ul>
+                <li><a href="../skapsule/">SKapsule</a></li>
+                <li><a href="../skradle/">SKradle</a></li>
+                <li><a href="../skgfx/">skgfx</a></li>
+              </ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Help</h3>
+              <ul>
+                <li><a href="../downloads/">Downloads</a></li>
+                <li><a href="../faq/">Questions</a></li>
+                <li><a href="https://dankware.alwaysdata.net/discord">Discord</a></li>
+              </ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Code</h3>
+              <ul>
+                <li><a href="https://github.com/SKonstruct">GitHub</a></li>
+                <li><a href="https://github.com/SKonstruct/SKapsule/issues">Report a bug</a></li>
+                <li><a href="../brand/">Brand</a></li>
+              </ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Legal</h3>
+              <ul>
+                <li><a href="../legal/">Disclaimer</a></li>
+                <li><a href="../legal/#privacy">Privacy</a></li>
+                <li><a href="../legal/#licences">Licences</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer__legal">
+            <span
+              >&copy; 2026 SKonstruct &nbsp; Unofficial fan project. Not affiliated with Grey Havens. Spiral Knights ©
+              Grey Havens, LLC.</span
+            >
+            <a class="credits" href="../legal/#credits">Spiral Knights art © Grey Havens, LLC</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="../assets/system.js"></script>
+    <script type="module" src="../assets/motion/motion.js"></script>
+    <script type="module" src="../assets/layout/layout.js"></script>
+    <script type="module" src="../assets/diagrams/mount.js"></script>
+    <script src="../assets/site.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SKonstruct: Spiral Knights launchers for Android, iOS and desktop</title>
+    <meta
+      name="description"
+      content="SKapsule runs the real Spiral Knights client on Android 8.0 and up and on iOS 17.4 and up. SKradle launches it on Windows, macOS and Linux."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SKonstruct: Spiral Knights launchers for Android, iOS and desktop" />
+    <meta
+      property="og:description"
+      content="SKapsule runs the real Spiral Knights client on Android 8.0 and up and on iOS 17.4 and up. SKradle launches it on Windows, macOS and Linux."
+    />
+    <meta property="og:image" content="https://skonstruct.github.io/share.jpg" />
+    <meta property="og:url" content="https://skonstruct.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0e0e0e" />
+    <link rel="canonical" href="https://skonstruct.github.io/" />
+    <meta name="site-kind" content="gaming" />
+    <meta name="page-type" content="software" />
+    <link rel="preload" href="assets/fonts/urbanist-latin-400-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="assets/system.css" />
+    <link rel="stylesheet" href="assets/ui/cards.css" />
+    <link rel="stylesheet" href="assets/motion/motion.css" />
+    <link rel="stylesheet" href="assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="assets/layout/layout.css" />
+    <link rel="stylesheet" href="assets/icons/icon.css" />
+    <style>
+      :root {
+        --p-bg: #0e0e0e;
+        --p-surface: #262626;
+        --p-ink: #ffffff;
+        --p-muted: #a6a6a6;
+        --p-accent: #ab4a81;
+        --p-accent-ink: #ffffff;
+        --p-action: #ab4a81;
+        --p-action-ink: #ffffff;
+        --p-inv-bg: #ffffff;
+        --p-inv-surface: #e8e8e8;
+        --p-inv-ink: #000000;
+        --p-inv-muted: #424242;
+        --p-inv-accent: #ab4a81;
+        --p-inv-accent-ink: #ffffff;
+        --p-inv-action: #ab4a81;
+        --p-inv-action-ink: #ffffff;
+        --font-display: 'Urbanist', system-ui, sans-serif;
+        --font-text: 'Urbanist', system-ui, sans-serif;
+        --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --display-weight: 500;
+        --display-tracking: -0.03em;
+        --display-tracking-xl: -0.04em;
+      }
+    </style>
+    <link rel="stylesheet" href="assets/diagrams/diagram.css" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+      #launchers .panel,
+      #features .panel {
+        --p-h: 340px;
+      }
+      .menu-card .panel {
+        --p-h: 200px;
+      }
+      #graphics .panel {
+        --p-h: 380px;
+      }
+      .faq__art {
+        --p-h: 300px;
+      }
+      @media (max-width: 639px) {
+        #launchers .panel,
+        #features .panel {
+          --p-h: 220px;
+        }
+        #features .panel {
+          --p-h: 310px;
+        }
+        .faq__art {
+          --p-h: 340px;
+        }
+        #graphics .panel {
+          --p-h: 300px;
+        }
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    <script src="assets/backgrounds/backgrounds.js"></script>
+    <script>
+      document.documentElement.classList.add('mo-js');
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+    </script>
+    <link rel="modulepreload" href="assets/moments/moments.js" />
+    <link rel="modulepreload" href="assets/moments/lib.js" />
+    <link rel="modulepreload" href="assets/moments/word-highlight/moment.js" />
+  </head>
+  <body>
+    <!-- type: gaming (software). deal: hero photo (crash art, words in a box on the left), nav nav-cards, footer footer-dark, close close-word, rhythm media-band, buttons solid, mark: the SKonstruct glyph.
+     palette: brand (black, pink #AB4A81), type urbanist + DM Mono, self-hosted. moments: word-highlight in #real. -->
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Skip to content</a>
+        <a class="nav__logo" aria-label="SKonstruct" href="#top"
+          ><img src="assets/img/logo.svg" alt="" width="17" height="24" /><span class="nav__name">SKonstruct</span></a
+        >
+        <nav class="nav__links" aria-label="Main">
+          <div class="nav__item">
+            <a class="nav__link" href="#launchers"
+              >Launchers
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M3 4.5l3 3 3-3"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+            <div class="nav__menu">
+              <div class="wrap grid">
+                <a class="menu-card span-4" href="skapsule/">
+                  <div class="panel">
+                    <img
+                      class="frame__img"
+                      src="assets/img/camp.webp"
+                      alt="A Spiral Knights camp at night around a fire"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="t-card">SKapsule</span>
+                  <span class="t-small muted">Spiral Knights on Android and iOS</span>
+                </a>
+                <a class="menu-card span-4" href="skradle/">
+                  <div class="panel">
+                    <img
+                      class="frame__img"
+                      src="assets/img/skradle-home-dark.webp"
+                      alt="The SKradle home page with the launch card and news"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="t-card">SKradle</span>
+                  <span class="t-small muted">A launcher for Windows, macOS and Linux</span>
+                </a>
+                <a class="menu-card span-4" href="skgfx/">
+                  <div class="panel">
+                    <img
+                      class="frame__img"
+                      src="assets/img/gremlin.webp"
+                      alt="A gremlin with goggles in a snowy level"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span class="t-card">skgfx</span>
+                  <span class="t-small muted">Render scale and sharpening for each launcher</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="nav__item"><a class="nav__link" href="downloads/">Downloads</a></div>
+          <div class="nav__item"><a class="nav__link" href="faq/">Questions</a></div>
+          <div class="nav__item"><a class="nav__link" href="brand/">Brand</a></div>
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--primary" href="#install">Download SKapsule</a>
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
+        <img
+          class="hero__bg"
+          src="assets/img/crash.webp"
+          alt="A Spiral Knights escape pod crashing into a green valley under a beam of light"
+          style="--ly-pos: 28% 50%; --ly-pos-phone: 28% 50%"
+          fetchpriority="high"
+          data-source="client"
+          data-subject="Spiral Knights key art"
+        />
+        <div class="wrap">
+          <div class="hero-text">
+            <div class="hero__text">
+              <h1 id="hero-h">Spiral Knights on your phone</h1>
+              <p class="hero__lead">
+                SKapsule runs the real desktop client on Android 8.0 and up, and on iPhone and iPad with iOS 17.4 and
+                up. SKradle launches it on Windows, macOS and Linux.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="#install"
+                  >Download SKapsule<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                    <path class="m-arrow__stem" d="M1 6h8" />
+                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a
+                ><a class="btn btn--secondary" href="#desktop">See SKradle for desktop</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="launchers" style="--hm: 2" aria-labelledby="launchers-h">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="launchers-h">Launchers for every device. <span class="muted">One game, your own account.</span></h2>
+          </div>
+          <div class="grid">
+            <article class="card card--row card--open span-4">
+              <div class="ic-row ic-dark">
+                <img class="ic ic-24 ic-land" src="assets/icons/android.svg" alt="Android" width="24" height="14" />
+              </div>
+              <h3><a href="skapsule/#android">Play on Android</a></h3>
+              <p>
+                SKapsule for arm64 phones and tablets, with touch controls, controller support and Steam or web sign-in.
+              </p>
+              <div class="panel">
+                <img
+                  class="frame__img"
+                  src="assets/img/camp.webp"
+                  alt="A Spiral Knights camp at night around a fire"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights camp"
+                />
+              </div>
+            </article>
+            <article class="card card--row card--open span-4">
+              <div class="ic-row ic-dark">
+                <img class="ic ic-24 ic-ink" src="assets/icons/apple.svg" alt="Apple" width="20" height="24" />
+              </div>
+              <h3><a href="skapsule/#ios">Play on iOS and iPadOS</a></h3>
+              <p>
+                SKapsule for iOS and iPadOS, installed from an AltStore or SideStore source, with JIT set up inside the
+                app.
+              </p>
+              <div class="panel">
+                <img
+                  class="frame__img"
+                  src="assets/img/haven.webp"
+                  alt="Haven, the hub town of Spiral Knights, seen from above"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights Haven"
+                />
+              </div>
+            </article>
+            <article class="card card--row card--open span-4">
+              <div class="ic-row ic-dark">
+                <img class="ic ic-24" src="assets/icons/windows.svg" alt="Windows" width="24" height="24" /><img
+                  class="ic ic-24 ic-wide ic-ink"
+                  src="assets/icons/macOS.svg"
+                  alt="macOS"
+                  width="24"
+                  height="6"
+                /><img class="ic ic-24" src="assets/icons/linux-tux.svg" alt="Linux" width="20" height="24" />
+              </div>
+              <h3><a href="skradle/">Launch on desktop</a></h3>
+              <p>SKradle manages mods, servers and the game's editors in one window. It is a work in progress.</p>
+              <div class="panel">
+                <img
+                  class="frame__img"
+                  src="assets/img/skradle-home-dark.webp"
+                  alt="The SKradle home page with the launch card and news"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="SKradle home page"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section statement" id="real" data-moment="word-highlight" aria-label="The real client">
+        <div class="wrap">
+          <p class="mo-wh__text" role="group">
+            SKapsule runs the <strong>real</strong> Spiral Knights client. It downloads the game from the official
+            servers, the way the desktop client does, and you sign in with your own account.
+          </p>
+          <ul class="rows statement__rows">
+            <li>
+              <span class="rows__name">Android</span>
+              <p>Version 8.0 and up, arm64 devices</p>
+            </li>
+            <li>
+              <span class="rows__name">iPhone and iPad</span>
+              <p>iOS and iPadOS 17.4 and up</p>
+            </li>
+            <li>
+              <span class="rows__name">Windows, macOS, Linux</span>
+              <p>SKradle, in test builds</p>
+            </li>
+            <li>
+              <span class="rows__name">Sign in</span>
+              <p>Web or Steam, with your own account</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="world" aria-labelledby="world-h">
+        <img
+          class="layer"
+          src="assets/img/skylark.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          data-source="client"
+          data-subject="Spiral Knights airship"
+        />
+        <div class="wrap">
+          <div class="world__box">
+            <h2 id="world-h">How SKapsule runs the real client</h2>
+            <p>No game files ship in the app. The client downloads on first launch, about 440 MB on iOS.</p>
+            <ul class="rows">
+              <li>
+                <span class="rows__name">First launch</span>
+                <p>Unpacks the runtime and downloads the game.</p>
+              </li>
+              <li>
+                <span class="rows__name">Updates</span>
+                <p>Patched from the official servers.</p>
+              </li>
+              <li>
+                <span class="rows__name">Your account</span>
+                <p>Web or Steam, never stored by us.</p>
+              </li>
+            </ul>
+            <a class="link" href="skapsule/">See how SKapsule works</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features" style="--hm: 2" aria-labelledby="features-h">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="features-h">
+              Controls, mods and graphics built in. <span class="muted">The same settings on Android and iOS.</span>
+            </h2>
+          </div>
+          <div class="grid">
+            <article class="card card--row card--open span-4">
+              <h3>Rearrange SKapsule controls</h3>
+              <p>Move, resize and hide each button, keep named presets, and share a layout between Android and iOS.</p>
+              <div class="panel">
+                <img
+                  class="frame__img"
+                  src="assets/img/gremlin.webp"
+                  alt="A gremlin with goggles in a snowy level"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights gremlin"
+                />
+              </div>
+            </article>
+            <article class="card card--row card--open span-4">
+              <h3>Switch SKapsule mods on and off</h3>
+              <p>
+                A Mods page lists every .zip, .jar and .modpack with its picture and warnings. Presets remember which
+                are on.
+              </p>
+              <div class="panel">
+                <img
+                  class="frame__img"
+                  src="assets/img/hoh.webp"
+                  alt="A knight with a shield in a stone hall"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights knight"
+                />
+              </div>
+            </article>
+            <article class="card card--row card--open span-4">
+              <h3>Sharpen the SKapsule picture</h3>
+              <p>Set the resolution, turn on sharpening and the Sharp HUD, and show an FPS counter.</p>
+              <div class="panel">
+                <img
+                  class="frame__img"
+                  src="assets/img/cradle.webp"
+                  alt="A grassy floating island above a dark drop"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights Cradle"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="desktop" style="--hm: 2" aria-labelledby="desktop-h">
+        <div class="wrap">
+          <div class="section-head"><h2 id="desktop-h">SKradle for Windows, macOS and Linux</h2></div>
+          <div class="grid grid--top fill">
+            <div class="span-5 stack-5">
+              <p class="t-lead">
+                One window finds your copy of the game, applies your mods, picks the server and starts it.
+              </p>
+              <ul class="rows">
+                <li>
+                  <span class="rows__name">Mods</span>
+                  <p>Drag and drop, conflict detection, automatic order.</p>
+                </li>
+                <li>
+                  <span class="rows__name">Servers</span>
+                  <p>Live status, your own list, and one you host.</p>
+                </li>
+                <li>
+                  <span class="rows__name">Tools</span>
+                  <p>The game's editors, always the newest builds.</p>
+                </li>
+              </ul>
+              <p class="t-small muted">Work in progress. Test builds come from CI; nothing is released yet.</p>
+              <div class="btn-row"><a class="btn btn--secondary" href="skradle/">See SKradle</a></div>
+            </div>
+            <div class="frame frame--photo span-7 start-6" style="--ratio: 60.9%">
+              <img
+                class="frame__img"
+                src="assets/img/skradle-mods.webp"
+                alt="The SKradle mods page with switches, pictures and tags"
+                loading="lazy"
+                decoding="async"
+                data-source="client"
+                data-subject="SKradle mods page"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="graphics" style="--hm: 2" aria-labelledby="graphics-h">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="graphics-h">
+              One graphics layer for every launcher. <span class="muted">skgfx adds render scale and sharpening.</span>
+            </h2>
+          </div>
+          <div class="grid grid--top fill">
+            <div class="span-5 stack-5">
+              <p class="t-lead">
+                The game draws to an off-screen target. skgfx scales it, sharpens it and keeps the HUD crisp before it
+                reaches the screen.
+              </p>
+              <div class="btn-row"><a class="btn btn--secondary" href="skgfx/">See skgfx</a></div>
+            </div>
+            <div class="card card--row span-7 start-6">
+              <div class="panel">
+                <div class="dg" data-diagram data-ground="dark">
+                  <script type="application/json">
+                    {
+                      "layout": "lanes",
+                      "curve": "curve",
+                      "alt": "The game frame goes through skgfx, which applies render scale, sharpening and a sharp HUD, and reaches the screen.",
+                      "input": { "label": "Frame" },
+                      "core": { "label": "skgfx", "icon": "ui:sliders-horizontal" },
+                      "lanes": [
+                        { "label": "Scale", "done": true },
+                        { "label": "Sharpen", "done": true },
+                        { "label": "HUD", "done": true }
+                      ],
+                      "output": { "label": "Screen", "done": true }
+                    }
+                  </script>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install" aria-labelledby="install-h">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="install-h">Install SKapsule or SKradle. <span class="muted">Pick your device.</span></h2>
+          </div>
+          <div class="grid grid--top">
+            <div class="span-5 stack-5 install__list">
+              <article class="install__item">
+                <div class="ic-row ic-dark">
+                  <img class="ic ic-24 ic-land" src="assets/icons/android.svg" alt="Android" width="24" height="14" />
+                  <h3>Install the SKapsule APK</h3>
+                </div>
+                <p>Android 8.0 or newer on an arm64 device.</p>
+                <div class="btn-row">
+                  <a class="btn btn--secondary" href="https://github.com/SKonstruct/SKapsule/releases/latest"
+                    >Get the Android APK</a
+                  >
+                </div>
+              </article>
+              <article class="install__item">
+                <div class="ic-row ic-dark">
+                  <img class="ic ic-24 ic-ink" src="assets/icons/apple.svg" alt="Apple" width="20" height="24" />
+                  <h3>Add the SKapsule source</h3>
+                </div>
+                <p>In AltStore or SideStore, then install SKapsule from it.</p>
+                <code class="copy-url">https://raw.githubusercontent.com/SirDank/sources/main/apps.json</code>
+                <div class="btn-row">
+                  <button
+                    class="btn btn--secondary"
+                    type="button"
+                    data-copy="https://raw.githubusercontent.com/SirDank/sources/main/apps.json"
+                    data-copied="Source URL copied"
+                  >
+                    Copy the source URL
+                  </button>
+                </div>
+              </article>
+              <article class="install__item">
+                <div class="ic-row ic-dark">
+                  <img class="ic ic-24" src="assets/icons/windows.svg" alt="Windows" width="24" height="24" /><img
+                    class="ic ic-24 ic-wide ic-ink"
+                    src="assets/icons/macOS.svg"
+                    alt="macOS"
+                    width="24"
+                    height="6"
+                  /><img class="ic ic-24" src="assets/icons/linux-tux.svg" alt="Linux" width="20" height="24" />
+                  <h3>Try a SKradle test build</h3>
+                </div>
+                <p>Download the package for your system from the latest CI run.</p>
+                <div class="btn-row">
+                  <a class="btn btn--secondary" href="https://github.com/SKonstruct/SKradle/actions/workflows/ci.yml"
+                    >See SKradle test builds</a
+                  >
+                </div>
+              </article>
+            </div>
+            <div class="frame frame--photo span-7 start-6" style="--ratio: 72%">
+              <img
+                class="frame__img"
+                src="assets/img/bridge.webp"
+                alt="The bridge of the Skylark airship at night"
+                loading="lazy"
+                decoding="async"
+                data-source="client"
+                data-subject="Spiral Knights bridge"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+        <div class="wrap">
+          <div class="grid grid--top">
+            <div class="span-5 stack-5">
+              <h2 id="faq-h">Questions</h2>
+              <p class="t-lead muted">Short answers. The full list has more.</p>
+              <p><a class="link" href="faq/">Read all questions</a></p>
+              <ul class="help-links ic-dark">
+                <li>
+                  <img class="ic ic-24 ic-ink" src="assets/icons/github.svg" alt="" width="24" height="24" /><a
+                    class="link"
+                    href="https://github.com/SKonstruct/SKapsule/issues"
+                    >Report a SKapsule issue on GitHub</a
+                  >
+                </li>
+                <li>
+                  <img class="ic ic-24 ic-land" src="assets/icons/discord.svg" alt="" width="24" height="19" /><a
+                    class="link"
+                    href="https://dankware.alwaysdata.net/discord"
+                    >Ask for help on Discord</a
+                  >
+                </li>
+              </ul>
+              <div class="panel faq__art">
+                <img
+                  class="frame__img"
+                  src="assets/img/training.webp"
+                  alt="A training hall with a blue bird on a ledge"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="Spiral Knights training hall"
+                />
+              </div>
+            </div>
+            <div class="faq span-7 start-6">
+              <div class="faq__item">
+                <h3>Do I need a Spiral Knights account?</h3>
+                <p>
+                  Yes, on the web or through Steam. SKapsule does not include the game; it downloads it from the
+                  official servers on first launch.
+                </p>
+              </div>
+              <div class="faq__item">
+                <h3>Is SKapsule an official release?</h3>
+                <p>No. It is a fan project, not affiliated with Grey Havens.</p>
+              </div>
+              <div class="faq__item">
+                <h3>Why does SKapsule need JIT on iOS?</h3>
+                <p>
+                  Without JIT the game falls back to an interpreter and is far too slow to play. SKapsule can enable JIT
+                  itself, or through StikDebug.
+                </p>
+              </div>
+              <div class="faq__item">
+                <h3>Which devices run SKapsule?</h3>
+                <p>Android 8.0 or newer on arm64 devices, and iPhone or iPad on iOS or iPadOS 17.4 or newer.</p>
+              </div>
+              <div class="faq__item">
+                <h3>Can I use mods in SKapsule?</h3>
+                <p>
+                  Yes. SKapsule and SKradle both have a Mods page: switch mods on and off, keep presets, and reset the
+                  game files to the original.
+                </p>
+              </div>
+              <div class="faq__item">
+                <h3>Does SKapsule save my Steam password?</h3>
+                <p>No. It is only used to sign in. A QR code sign-in with the Steam app avoids typing it at all.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+      <div class="wrap">
+        <div class="closing__cta close--word">
+          <div class="section-head--split">
+            <div>
+              <h2 id="close-h">Download SKapsule</h2>
+              <p class="t-lead">Free and open source for Android and iOS.</p>
+            </div>
+            <a class="btn btn--primary" href="#install"
+              >Download SKapsule<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="m-arrow__stem" d="M1 6h8" />
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg
+            ></a>
+          </div>
+          <p class="close__word" aria-hidden="true">SKonstruct</p>
+        </div>
+        <div class="closing__links">
+          <div class="grid">
+            <div class="span-4 stack-4">
+              <a class="nav__logo" aria-label="SKonstruct" href="#top"
+                ><img src="assets/img/logo.svg" alt="" width="17" height="24" /><span class="nav__name"
+                  >SKonstruct</span
+                ></a
+              >
+              <p class="footer__lede">Launchers for Spiral Knights.</p>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Launchers</h3>
+              <ul>
+                <li><a href="skapsule/">SKapsule</a></li>
+                <li><a href="skradle/">SKradle</a></li>
+                <li><a href="skgfx/">skgfx</a></li>
+              </ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Help</h3>
+              <ul>
+                <li><a href="downloads/">Downloads</a></li>
+                <li><a href="faq/">Questions</a></li>
+                <li><a href="https://dankware.alwaysdata.net/discord">Discord</a></li>
+              </ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Code</h3>
+              <ul>
+                <li><a href="https://github.com/SKonstruct">GitHub</a></li>
+                <li><a href="https://github.com/SKonstruct/SKapsule/issues">Report a bug</a></li>
+                <li><a href="brand/">Brand</a></li>
+              </ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Legal</h3>
+              <ul>
+                <li><a href="legal/">Disclaimer</a></li>
+                <li><a href="legal/#privacy">Privacy</a></li>
+                <li><a href="legal/#licences">Licences</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer__legal">
+            <span
+              >&copy; 2026 SKonstruct &nbsp; Unofficial fan project. Not affiliated with Grey Havens. Spiral Knights ©
+              Grey Havens, LLC.</span
+            >
+            <a class="credits" href="legal/#credits">Spiral Knights art © Grey Havens, LLC</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/system.js"></script>
+    <script type="module" src="assets/motion/motion.js"></script>
+    <script type="module" src="assets/layout/layout.js"></script>
+    <script type="module" src="assets/diagrams/mount.js"></script>
+    <script src="assets/site.js" defer></script>
+  </body>
+</html>
