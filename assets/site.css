@@ -223,3 +223,18 @@ main > .section:not(#world) {
   --ic-s: 18px;
   filter: brightness(0) invert(1);
 }
+
+.star-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--muted);
+  font-size: var(--t-small);
+  text-decoration: none;
+}
+.star-link a:hover {
+  color: var(--ink);
+}
+.star-link .star-ic {
+  flex: none;
+}
