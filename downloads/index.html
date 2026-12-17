@@ -196,9 +196,15 @@
                 A signed APK for arm64 phones and tablets. Later versions install from the Update banner in the app.
               </p>
               <div class="btn-row">
-                <a class="btn btn--secondary" href="https://github.com/SKonstruct/SKapsule/releases/latest"
-                  >Open SKapsule releases</a
-                >
+                <a
+                  class="btn btn--primary"
+                  data-latest-apk
+                  href="https://github.com/SKonstruct/SKapsule/releases/latest"
+                  ><img class="ic ic-btn" src="../assets/icons/android.svg" alt="" width="24" height="14" />Download the
+                  APK<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                    <path class="m-arrow__stem" d="M1 6h8" />
+                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg
+                ></a>
               </div>
             </div>
             <div class="span-7 start-6">
@@ -234,6 +240,19 @@
               <p class="t-lead">Add the source in AltStore, SideStore or another store that takes AltStore sources.</p>
               <code class="copy-url">https://raw.githubusercontent.com/SirDank/sources/main/apps.json</code>
               <div class="btn-row">
+                <a
+                  class="btn btn--primary"
+                  href="https://github.com/SKonstruct/SKapsule-iOS/releases/latest/download/SKapsule.ipa"
+                  ><img class="ic ic-btn" src="../assets/icons/apple.svg" alt="" width="20" height="24" />Download
+                  SKapsule.ipa<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                    <path class="m-arrow__stem" d="M1 6h8" />
+                    <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a
+                ><a
+                  class="btn btn--secondary"
+                  href="https://github.com/SKonstruct/SKapsule-iOS/releases/latest/download/SKapsule-TrollStore.tipa"
+                  ><img class="ic ic-btn" src="../assets/icons/apple.svg" alt="" width="20" height="24" />TrollStore
+                  .tipa</a
+                >
                 <button
                   class="btn btn--secondary"
                   type="button"
@@ -275,9 +294,48 @@
           <div class="grid grid--top">
             <div class="span-5 stack-5">
               <p class="t-lead">SKradle is in test builds. They come from the CI workflow on GitHub.</p>
+              <p class="t-small muted">Each button downloads the newest build from the main branch.</p>
               <div class="btn-row">
-                <a class="btn btn--secondary" href="https://github.com/SKonstruct/SKradle/actions/workflows/ci.yml"
-                  >See SKradle test builds</a
+                <a
+                  class="btn btn--primary"
+                  data-artifact="windows-x64"
+                  href="https://nightly.link/SKonstruct/SKradle/workflows/ci/main?preview"
+                  ><img class="ic ic-btn" src="../assets/icons/windows.svg" alt="" width="24" height="24" />Windows
+                  x64</a
+                >
+                <a
+                  class="btn btn--secondary"
+                  data-artifact="windows-arm64"
+                  href="https://nightly.link/SKonstruct/SKradle/workflows/ci/main?preview"
+                  ><img class="ic ic-btn" src="../assets/icons/windows.svg" alt="" width="24" height="24" />Windows
+                  ARM64</a
+                >
+              </div>
+              <div class="btn-row">
+                <a
+                  class="btn btn--secondary"
+                  data-artifact="macos-arm64"
+                  href="https://nightly.link/SKonstruct/SKradle/workflows/ci/main?preview"
+                  ><img class="ic ic-btn" src="../assets/icons/apple.svg" alt="" width="20" height="24" />macOS Apple
+                  silicon</a
+                >
+                <a
+                  class="btn btn--secondary"
+                  data-artifact="macos-x64"
+                  href="https://nightly.link/SKonstruct/SKradle/workflows/ci/main?preview"
+                  ><img class="ic ic-btn" src="../assets/icons/apple.svg" alt="" width="20" height="24" />macOS Intel</a
+                >
+              </div>
+              <div class="btn-row">
+                <a
+                  class="btn btn--secondary"
+                  data-artifact="linux-x64"
+                  href="https://nightly.link/SKonstruct/SKradle/workflows/ci/main?preview"
+                  ><img class="ic ic-btn" src="../assets/icons/linux-tux.svg" alt="" width="20" height="24" />Linux
+                  x64</a
+                >
+                <a class="btn btn--secondary" href="https://nightly.link/SKonstruct/SKradle/workflows/ci/main?preview"
+                  >All builds</a
                 >
               </div>
             </div>

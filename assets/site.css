@@ -218,3 +218,8 @@ main > .section:not(#world) {
 .frame__img[src$='skradle-home-dark.webp'] {
   object-position: top;
 }
+
+.btn .ic-btn {
+  --ic-s: 18px;
+  filter: brightness(0) invert(1);
+}
