@@ -214,3 +214,7 @@
 main > .section:not(#world) {
   background: linear-gradient(180deg, var(--ground-top) 0, var(--bg) 360px) var(--bg);
 }
+
+.frame__img[src$='skradle-home-dark.webp'] {
+  object-position: top;
+}
