@@ -3,7 +3,7 @@
 
 Fails on: a page without the disclaimer, a broken internal link or anchor, an image without alt, a stylesheet, script,
 font or image loaded from another site, a release version number in the copy, a mention of SEGA or KnightLauncher,
-and a header or footer that differs between pages."""
+a header or footer that differs between pages, and an llms.txt that lacks the disclaimer or links to a missing page."""
 import pathlib
 import re
 import sys
@@ -123,6 +123,28 @@ ref = next(iter(heads.values()), None)
 for page, (h, f) in heads.items():
     if ref and (h != ref[0] or f != ref[1]):
         errors.append(f"{page.relative_to(ROOT)}: header or footer differs from the first page")
+
+llms = ROOT / "llms.txt"
+if not llms.exists():
+    errors.append("llms.txt is missing")
+else:
+    src = llms.read_text()
+    if not src.startswith("# "):
+        errors.append("llms.txt: must start with an H1")
+    if DISCLAIMER not in src:
+        errors.append("llms.txt: the disclaimer line is missing")
+    for bad in ("SEGA", "KnightLauncher", "Knight Launcher"):
+        if bad.lower() in src.lower():
+            errors.append(f"llms.txt: mentions {bad}")
+    for m in re.finditer(r"\bv?\d+\.\d+\.\d+\b", src):
+        errors.append(f"llms.txt: release number in the copy: {m.group(0)}")
+    for url in re.findall(r"\]\((https://[^)]+)\)", src):
+        if url.startswith(SITE):
+            target = ROOT / (urlparse(url).path.lstrip("/") or "index.html")
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.exists():
+                errors.append(f"llms.txt: broken link {url}")
 
 for e in errors:
     print("FAIL", e)
