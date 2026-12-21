@@ -38,6 +38,7 @@ document.addEventListener('click', async (e) => {
         ? 'linux-x64'
         : null;
   if (mine) {
+    document.querySelectorAll('[data-os]').forEach((b) => b.classList.remove('btn--primary'));
     builds.forEach((b) => {
       const on = b.dataset.artifact === mine;
       b.classList.toggle('btn--primary', on);
@@ -59,3 +60,80 @@ document.addEventListener('click', async (e) => {
     }
   } catch {}
 })();
+
+// Navigation: mobile sheet and the Projects menu.
+(() => {
+  const nav = document.querySelector('.nav');
+  const toggle = document.querySelector('.nav__toggle');
+  const group = document.querySelector('.nav__group');
+  const btn = group?.querySelector('.nav__btn');
+  toggle?.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  btn?.addEventListener('click', () => {
+    const open = group.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    group?.classList.remove('is-open');
+    btn?.setAttribute('aria-expanded', 'false');
+    nav?.classList.remove('is-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (group && !group.contains(e.target)) {
+      group.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+
+// Tabs: <div class="tabs"> with role=tab buttons that point at role=tabpanel ids.
+document.querySelectorAll('.tabs').forEach((root) => {
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const show = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      const n = tabs[(next + tabs.length) % tabs.length];
+      n.focus();
+      show(n);
+    });
+  });
+  const hash = tabs.find((t) => '#' + t.getAttribute('aria-controls') === location.hash);
+  show(hash || tabs[0]);
+});
+
+// Before and after slider: a range input drives --pos.
+document.querySelectorAll('.compare').forEach((c) => {
+  const input = c.querySelector('input');
+  const set = () => c.style.setProperty('--pos', input.value + '%');
+  input.addEventListener('input', set);
+  set();
+});
+
+// Looping pictures rest while off screen.
+const loops = document.querySelectorAll('.hero, .slides, .langs, .flow');
+if ('IntersectionObserver' in window && loops.length) {
+  const io = new IntersectionObserver((list) =>
+    list.forEach((e) => e.target.classList.toggle('is-paused', !e.isIntersecting)),
+  );
+  loops.forEach((l) => io.observe(l));
+}
+
+// iPhone and iPad visitors get the iOS button as the primary one.
+if (/iPhone|iPad/.test(navigator.userAgent)) {
+  document.querySelectorAll('[data-os]').forEach((b) => b.classList.toggle('btn--primary', b.dataset.os === 'ios'));
+}

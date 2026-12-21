@@ -1,28 +1,30 @@
 # Design
 
-One system for every page. Built on the taste-skill kit (`assets/`, unedited); `assets/site.css` holds only what the kit lacks.
+One stylesheet (`assets/site.css`) for every page; no framework, no build step.
 
 ## Direction
 
-A dark launcher for a game: near-black ground (each section a top-to-bottom gradient like the app icon), one pink accent, Spiral Knights art as the world, real launcher screenshots where they exist. Kind: gaming. Hero: photo (full-bleed art, words in a solid box). Nav: nav-cards. Footer: footer-dark with close-word. Buttons: solid. Moment: word-highlight (home, `#real`).
+A launcher at night, lit by the game's own colour. Near-black ground, pink as the only accent, Spiral Knights art and real launcher captures as the only saturated things on screen. Chrome stays quiet.
 
 ## Tokens
 
-From the `brand` repository (`assets/brand/colors.json`), set in each page's `:root`:
+From the `brand` repository (`assets/brand/colors.json`), set in `:root` of `site.css`:
 
-- Ground `#0e0e0e` (gradient from `#1f1f1f` at the top), surface `#262626`, elevated `#303030`, ink `#ffffff`, muted `#a6a6a6`.
-- Accent and action `#ab4a81` with white label (5.2:1). Pink text on dark would use `#e08bbb`; the kit uses ink for text, so pink only fills.
-- Type: Urbanist (display 500, text 400) and DM Mono, self-hosted in `assets/fonts/`. Sizes, spacing and radius come from `system.css` (soft radius).
+- Ground `#0e0e0e`, panel `#161616`, raised `#212121`, hairline `rgb(255 255 255 / .09)`, ink `#f5f5f5`, muted `#a6a6a6`.
+- Pink `#ab4a81` for fills with white labels (5.2:1); `#e08bbb` for pink text on dark.
+- Type: Unbounded (display, headlines), Instrument Sans (text), DM Mono (data), self-hosted in `assets/fonts/`. Sentence case, no tracked capitals.
+- Radius 8 (controls), 16 (cards), 24 (frames). Section padding `clamp(72px, 9vw, 128px)`, content width 1296 px, 12-column grid, gap 24.
 
 ## Rules
 
-- One section per screen, every section one or two screens tall, its h2 first and top-aligned; equal left and right edges on `.wrap`.
+- Sections are as tall as their content, never the viewport; the h2 comes first.
 - One button pair (primary filled pink, secondary outline), one card recipe, one link look.
 - No captions under pictures. Credits live in one footer line.
-- Motion: the kit's hover and press layer, one hero entrance, the dealt moment. Everything rests under `prefers-reduced-motion`. No scroll-triggered fades on cards.
-- Copy: plain, category first, 60 to 80 words a screen. No release version numbers. The disclaimer line sits in every footer.
-- No third-party requests. No analytics.
+- Motion: the home hero scene crossfade, the SKradle window slides, the skgfx slider (user-driven), hover and press feedback. Everything stops under `prefers-reduced-motion` (still image) and off-screen.
+- Captures show no status bar, clock, account name or release number. skgfx before/after is an illustration made from game art and says so.
+- Copy: plain, category first. No release version numbers. The disclaimer line sits in every footer.
+- No third-party requests, except the Downloads page asking the GitHub API for the newest release. No analytics.
 
 ## Art
 
-Spiral Knights art is used to show the game the launchers run (owner decision, 2026-12-16), credited in the footer and on `/legal/`. The sources are low resolution (1024 to 1600 px); they are shown darkened and cropped, never as the only content of a screen.
+Spiral Knights art is used to show the game the launchers run (owner decision, 2026-12-16), credited in the footer and on `/legal/`. Sources are 1024 to 1600 px; they are shown darkened and cropped, never as the only content of a screen.

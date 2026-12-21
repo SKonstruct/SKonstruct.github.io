@@ -5,7 +5,7 @@ The public website for the SKonstruct launchers: <https://skonstruct.github.io/>
 ## Layout
 
 - `llms.txt` (a short Markdown summary for AI tools, kept to the same rules as the pages), `index.html`, `skapsule/`, `skradle/`, `skgfx/`, `downloads/`, `faq/`, `brand/`, `legal/`, `404.html`: the pages.
-- `assets/`: the design kit (only the files these pages load: `system.css`, `motion/`, `layout/`, `moments/`, `diagrams/`, `backgrounds/`, `ui/`, taken from taste-skill, MIT, unedited; licence in `LICENSE-taste-skill`; copy more from the kit when a page needs it), `site.css` and `site.js` (what the kit lacks), `fonts/` (Urbanist and DM Mono, self-hosted, SIL OFL, licence in `OFL.txt`), `img/`, `brand/` (copied from the brand repository at 3980e6e).
+- `assets/`: `site.css` (the whole design system) and `site.js` (copy buttons, GitHub release lookup, tabs, compare slider, nav), `fonts/` (Unbounded, Instrument Sans and DM Mono, self-hosted, SIL OFL, licence in `OFL.txt`), `img/` (game art, launcher captures, SKradle screenshots), `icons/`, `brand/` (copied from the brand repository at 3980e6e).
 - `DESIGN.md`: tokens, type and motion rules every page follows.
 - `scripts/check.py`: the CI check (standard library only): disclaimer on every page, links and anchors, alt text, no third-party loads, no release numbers, one header and footer, `llms.txt` valid.
 
@@ -14,7 +14,7 @@ The public website for the SKonstruct launchers: <https://skonstruct.github.io/>
 ```
 python3 -m http.server      # then open http://localhost:8000
 python3 scripts/check.py
-npx prettier@3 --write .    # formats the pages, site.css and site.js (the kit in assets/ is left alone)
+npx prettier@3 --write .    # formats the pages, site.css and site.js
 ruff format scripts && ruff check scripts
 ```
 
