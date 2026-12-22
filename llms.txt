@@ -1,6 +1,6 @@
 # SKonstruct
 
-> Free, open-source launchers for Spiral Knights: SKapsule for Android and iOS, SKradle for Windows, macOS and Linux, and skgfx, the graphics layer they share. Unofficial fan project. Not affiliated with Grey Havens. Spiral Knights © Grey Havens, LLC.
+> Free launchers for Spiral Knights: SKapsule for Android and iOS, SKradle for Windows, macOS and Linux, and skgfx, the graphics layer they share. Unofficial fan project. Not affiliated with Grey Havens. Spiral Knights © Grey Havens, LLC.
 
 The launchers run the real Spiral Knights client. No game files ship with them: the game downloads from the official servers on first launch, and players sign in with their own account (web or Steam). SKradle is a work in progress with CI test builds only. skgfx is not a launcher.
 
@@ -17,10 +17,10 @@ The launchers run the real Spiral Knights client. No game files ship with them: 
 
 ## Source and help
 
-- [SKapsule on GitHub](https://github.com/SKonstruct/SKapsule): the Android app (MIT).
+- [SKapsule on GitHub](https://github.com/SKonstruct/SKapsule): the Android app (PolyForm Noncommercial).
 - [SKapsule-iOS on GitHub](https://github.com/SKonstruct/SKapsule-iOS): the iOS app (GPL-3.0).
-- [SKradle on GitHub](https://github.com/SKonstruct/SKradle): the desktop launcher (MIT).
-- [skgfx on GitHub](https://github.com/SKonstruct/skgfx): the graphics layer (MIT).
+- [SKradle on GitHub](https://github.com/SKonstruct/SKradle): the desktop launcher (PolyForm Noncommercial).
+- [skgfx on GitHub](https://github.com/SKonstruct/skgfx): the graphics layer (MPL-2.0).
 - [Report a bug](https://github.com/SKonstruct/SKapsule/issues): issues are filed in each repository.
 
 ## Optional

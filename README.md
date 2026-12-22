@@ -26,4 +26,4 @@ Every page carries the disclaimer line from `brand`. No release version numbers 
 
 ## Licence
 
-[MIT](LICENSE). Spiral Knights art and names are © Grey Havens, LLC and used to describe the game the launchers run.
+Code: [PolyForm Noncommercial 1.0.0](LICENSE). Text, images, names and logos: all rights reserved. Fonts and icons keep their own licences. Spiral Knights art and names are © Grey Havens, LLC and used to describe the game the launchers run.
