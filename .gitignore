@@ -8,3 +8,9 @@ starter.reference.html
 shots/
 .ruff_cache/
 node_modules/
+
+# from scripts/fetch_images.py
+assets/img/skradle-*.webp
+assets/img/logo.svg
+assets/brand/*.svg
+assets/brand/*.png

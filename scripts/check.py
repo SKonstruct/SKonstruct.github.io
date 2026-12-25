@@ -2,7 +2,7 @@
 """CI check for the site, standard library only: python3 scripts/check.py
 
 Fails on: a page without the disclaimer, a broken internal link or anchor, an image without alt, a stylesheet, script,
-font or image loaded from another site, a release version number in the copy, a mention of SEGA or KnightLauncher,
+font or image that is missing or loaded from another site, a release version number in the copy, a mention of SEGA or KnightLauncher,
 a header or footer that differs between pages, and an llms.txt that lacks the disclaimer or links to a missing page."""
 import pathlib
 import re
@@ -100,6 +100,10 @@ for page, (p, src) in parsed.items():
     for ref in p.loads:
         if urlparse(ref).scheme in ("http", "https") or ref.startswith("//"):
             errors.append(f"{rel}: loads from another site: {ref}")
+        elif not ref.startswith("data:"):
+            path = urlparse(ref).path
+            if not (ROOT / path.lstrip("/") if path.startswith("/") else page.parent / path).exists():
+                errors.append(f"{rel}: missing file {ref} (scripts/fetch_images.py gets the ones other repos maintain)")
     for href in p.links:
         u = urlparse(href)
         if u.scheme in ("http", "https", "mailto"):

@@ -5,13 +5,15 @@ The public website for the SKonstruct launchers: <https://skonstruct.github.io/>
 ## Layout
 
 - `llms.txt` (a short Markdown summary for AI tools, kept to the same rules as the pages), `index.html`, `skapsule/`, `skradle/`, `skgfx/`, `downloads/`, `faq/`, `brand/`, `legal/`, `404.html`: the pages.
-- `assets/`: `site.css` (the whole design system) and `site.js` (copy buttons, GitHub release lookup, tabs, compare slider, nav), `fonts/` (Unbounded, Instrument Sans and DM Mono, self-hosted, SIL OFL, licence in `OFL.txt`), `img/` (game art, launcher captures, SKradle screenshots), `icons/`, `brand/` (copied from the brand repository at 3980e6e).
+- `assets/`: `site.css` (the whole design system) and `site.js` (copy buttons, GitHub release lookup, tabs, compare slider, nav), `fonts/` (Unbounded, Instrument Sans and DM Mono, self-hosted, SIL OFL, licence in `OFL.txt`), `img/` (game art, launcher captures), `icons/`, `brand/`.
+- `scripts/fetch_images.py`: gets the images other repos maintain, which are not kept here: SKradle's screenshots (its `docs/images`) and the logo and icons (`brand`). Every deploy runs it, and a weekly one picks up changes.
 - `DESIGN.md`: tokens, type and motion rules every page follows.
 - `scripts/check.py`: the CI check (standard library only): disclaimer on every page, links and anchors, alt text, no third-party loads, no release numbers, one header and footer, `llms.txt` valid.
 
 ## Working on it
 
 ```
+python3 scripts/fetch_images.py   # once, and after an image changed; --local .. takes them from checkouts next to this one
 python3 -m http.server      # then open http://localhost:8000
 python3 scripts/check.py
 npx prettier@3 --write .    # formats the pages, site.css and site.js

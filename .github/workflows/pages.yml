@@ -3,6 +3,9 @@ name: Pages
 on:
   push:
     branches: [main]
+  # Picks up new screenshots and brand files from the other repos.
+  schedule:
+    - cron: "30 4 * * 6" # UTC
   workflow_dispatch:
 
 permissions:
@@ -22,6 +25,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Fetch the images other repos maintain
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
+          /usr/bin/python3 scripts/fetch_images.py
       - name: Check the site
         run: python3 scripts/check.py
       - name: Collect the published files
