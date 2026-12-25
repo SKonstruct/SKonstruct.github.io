@@ -20,6 +20,7 @@ From the `brand` repository (`assets/brand/colors.json`), set in `:root` of `sit
 - Sections are as tall as their content, never the viewport; the h2 comes first.
 - One button pair (primary filled pink, secondary outline), one card recipe, one link look.
 - No captions under pictures. Credits live in one footer line.
+- skgfx pictures open in a larger view (`.viewer`, a native dialog, radius 24) with the same slider. Each has a `-full.webp` twin, named in `data-full` and loaded only when the view opens.
 - Motion: the home hero scene crossfade, the SKradle window slides, the skgfx slider (user-driven), hover and press feedback. Everything stops under `prefers-reduced-motion` (still image) and off-screen.
 - Captures show no status bar, clock, account name or release number (SKradle's come from its README and may show its version). skgfx pictures are real game captures of the same spot, without other players' names, and the line under a slider says how they were taken.
 - Copy: plain, category first. No release version numbers. The disclaimer line sits in every footer.

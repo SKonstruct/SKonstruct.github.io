@@ -117,12 +117,133 @@ document.querySelectorAll('.tabs').forEach((root) => {
 });
 
 // Before and after slider: a range input drives --pos.
-document.querySelectorAll('.compare').forEach((c) => {
+const slider = (c) => {
   const input = c.querySelector('input');
   const set = () => c.style.setProperty('--pos', input.value + '%');
   input.addEventListener('input', set);
   set();
-});
+};
+document.querySelectorAll('.compare').forEach(slider);
+
+// Larger view of the skgfx pictures: a dialog with the same slider, and a level picker for each side of the quality
+// pictures. The large file (data-full) loads when the dialog opens; the page's own picture stands in until then.
+(() => {
+  const compares = document.querySelectorAll('.compare');
+  const levels = [...document.querySelectorAll('.quality')].map((q) => ({
+    box: q,
+    img: q.querySelector('img'),
+    name: q.querySelector('h3').textContent,
+  }));
+  if (!compares.length || !window.HTMLDialogElement) return;
+
+  const icon = (d) =>
+    `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const expand = icon('M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7');
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'viewer';
+  dialog.setAttribute('aria-labelledby', 'viewer-title');
+  dialog.innerHTML = `
+    <div class="viewer__head">
+      <h2 class="t-sub" id="viewer-title"></h2>
+      <button class="viewer__close" type="button" aria-label="Close">${icon('M6 6l12 12M18 6L6 18')}</button>
+    </div>
+    <div class="compare">
+      <img alt="" /><div class="compare__after"><img alt="" /></div>
+      <span class="compare__tag compare__tag--l"></span><span class="compare__tag compare__tag--r"></span>
+      <div class="compare__line" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="50" />
+    </div>
+    <div class="viewer__levels">
+      <div class="seg" role="group" aria-label="Left picture"></div>
+      <div class="seg" role="group" aria-label="Right picture"></div>
+    </div>`;
+  document.body.append(dialog);
+  const stage = dialog.querySelector('.compare');
+  const range = stage.querySelector('input');
+  const pictures = stage.querySelectorAll('img');
+  const tags = stage.querySelectorAll('.compare__tag');
+  const picker = dialog.querySelector('.viewer__levels');
+  const groups = picker.querySelectorAll('.seg');
+  slider(stage);
+
+  const put = (side, from, name) => {
+    const img = pictures[side];
+    const large = new Image();
+    img.src = from.currentSrc || from.src;
+    img.alt = from.alt;
+    img.dataset.want = from.dataset.full;
+    tags[side].textContent = name;
+    large.src = from.dataset.full;
+    large
+      .decode()
+      .then(() => {
+        if (img.dataset.want === from.dataset.full) img.src = large.src;
+      })
+      .catch(() => {});
+  };
+  const open = (title, from, label, pos) => {
+    dialog.querySelector('h2').textContent = title;
+    dialog.style.setProperty('--ratio', from.getAttribute('width') / from.getAttribute('height'));
+    range.setAttribute('aria-label', label);
+    range.value = pos;
+    range.dispatchEvent(new Event('input'));
+    dialog.showModal();
+    range.focus({ preventScroll: true });
+  };
+
+  compares.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'expand';
+    b.setAttribute('aria-label', `Larger view: ${c.dataset.title}`);
+    b.innerHTML = expand;
+    b.addEventListener('click', () => {
+      const names = c.querySelectorAll('.compare__tag');
+      const input = c.querySelector('input');
+      picker.hidden = true;
+      c.querySelectorAll('img').forEach((img, i) => put(i, img, names[i].textContent));
+      open(c.dataset.title, c.querySelector('img'), input.getAttribute('aria-label'), input.value);
+    });
+    c.append(b);
+  });
+
+  const pick = (side, i) => {
+    put(side, levels[i].img, levels[i].name);
+    [...groups[side].children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+  };
+  levels.forEach((level, i) => {
+    groups.forEach((g, side) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = level.name;
+      b.addEventListener('click', () => pick(side, i));
+      g.append(b);
+    });
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quality__open';
+    b.setAttribute('aria-label', `Larger view: compare ${level.name} with the other levels`);
+    level.img.replaceWith(b);
+    b.append(level.img);
+    b.insertAdjacentHTML('beforeend', `<span class="expand">${expand}</span>`);
+    b.addEventListener('click', () => {
+      picker.hidden = false;
+      pick(0, 0);
+      pick(1, i || levels.length - 1);
+      open('The Ready Room, desktop', level.img, 'Compare two quality levels', 50);
+    });
+  });
+
+  dialog.querySelector('.viewer__close').addEventListener('click', () => dialog.close());
+  let pressed = null;
+  dialog.addEventListener('pointerdown', (e) => {
+    pressed = e.target;
+  });
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog && pressed === dialog) dialog.close();
+  });
+})();
 
 // Looping pictures rest while off screen.
 const loops = document.querySelectorAll('.hero, .slides, .langs, .flow');

@@ -38,8 +38,7 @@ class P(HTMLParser):
             self.links.append(a["href"])
         if tag == "img":
             self.imgs.append(a)
-            if a.get("src"):
-                self.loads.append(a["src"])
+            self.loads += [a[k] for k in ("src", "data-full") if a.get(k)]
         if (
             tag in ("script", "link", "source", "video")
             and (a.get("src") or a.get("href"))
