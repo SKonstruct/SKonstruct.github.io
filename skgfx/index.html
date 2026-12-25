@@ -6,14 +6,14 @@
     <title>skgfx: graphics enhancements for Spiral Knights</title>
     <meta
       name="description"
-      content="skgfx adds render scale, sharpening, a sharp HUD and an FPS counter to Spiral Knights. Shared by SKapsule and SKradle."
+      content="skgfx adds shader effects, render scale, sharpening, a sharp HUD and an FPS counter to Spiral Knights. Shared by SKapsule and SKradle."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SKonstruct" />
     <meta property="og:title" content="skgfx: graphics enhancements for Spiral Knights" />
     <meta
       property="og:description"
-      content="skgfx adds render scale, sharpening, a sharp HUD and an FPS counter to Spiral Knights. Shared by SKapsule and SKradle."
+      content="skgfx adds shader effects, render scale, sharpening, a sharp HUD and an FPS counter to Spiral Knights. Shared by SKapsule and SKradle."
     />
     <meta property="og:image" content="https://skonstruct.github.io/share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -65,8 +65,8 @@
             <div class="span-8 phero__text">
               <h1 class="t-hero" id="h">Graphics enhancements for Spiral Knights</h1>
               <p class="t-lead">
-                skgfx adds render scale, contrast-adaptive sharpening, a sharp HUD and an FPS counter. The Android and
-                iOS apps and SKradle share it.
+                skgfx adds shader effects, render scale, sharpening, a sharp HUD and an FPS counter. The Android and iOS
+                apps and SKradle share it.
               </p>
               <div class="btn-row">
                 <a class="btn btn--primary" href="https://github.com/SKonstruct/skgfx">See skgfx on GitHub</a
@@ -78,26 +78,32 @@
             <div class="compare">
               <img
                 src="../assets/img/skgfx-off.webp"
-                alt="The Crash Site in the game with skgfx off"
-                width="1440"
-                height="810"
+                alt="A knight outside the Lab with shader effects off"
+                width="1600"
+                height="900"
               />
               <div class="compare__after">
                 <img
                   src="../assets/img/skgfx-on.webp"
-                  alt="The same scene with skgfx on: render scale 150%, sharpening and shader effects"
-                  width="1440"
-                  height="810"
+                  alt="The same spot with shader effects on: deeper shadows, and lamplight on the floor and the railings"
+                  width="1600"
+                  height="900"
                 />
               </div>
-              <span class="compare__tag compare__tag--l">skgfx off</span
-              ><span class="compare__tag compare__tag--r">skgfx on</span>
+              <span class="compare__tag compare__tag--l">Effects off</span
+              ><span class="compare__tag compare__tag--r">Effects on</span>
               <div class="compare__line" aria-hidden="true"></div>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare skgfx off with skgfx on" />
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Compare shader effects off with on, desktop"
+              />
             </div>
             <p class="muted t-small" style="margin-top: 12px">
-              Two captures of the desktop client on a local test server: skgfx off, then render scale 150%, sharpening
-              50% and shader effects on.
+              Two captures of the desktop game at the entrance of the Lab, without the HUD: shader effects off, then on
+              at Ultra.
             </p>
           </div>
         </div>
@@ -137,8 +143,238 @@
               <p class="muted" style="margin-top: 8px">On by default.</p>
             </div>
             <div class="panel span-4">
-              <h3 class="t-sub">Shader effects</h3>
-              <p class="muted" style="margin-top: 8px">Experimental: ambient occlusion, bloom and colour grading.</p>
+              <h3 class="t-sub">Frame generation</h3>
+              <p class="muted" style="margin-top: 8px">
+                Desktop only, experimental. Adds in-between frames when your computer has time to spare.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="e-h">
+        <div class="wrap">
+          <div class="head copy">
+            <h2 class="t-title" id="e-h">Shader effects, four levels.</h2>
+            <p class="t-lead">
+              Shadows, light and colour worked out from the scene's own depth, drawn under the HUD. On by default in the
+              Android and iOS apps, one switch away on the desktop.
+            </p>
+          </div>
+          <div class="grid">
+            <div class="span-6 quality">
+              <img
+                src="../assets/img/skgfx-q-low.webp"
+                alt="The Ready Room console at Low"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+              <h3 class="t-sub">Low</h3>
+              <p class="muted">Contact shadows, glow and colour. The lightest on the GPU.</p>
+            </div>
+            <div class="span-6 quality">
+              <img
+                src="../assets/img/skgfx-q-medium.webp"
+                alt="The same console at Medium, with softer light"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+              <h3 class="t-sub">Medium</h3>
+              <p class="muted">Adds shadows, lamplight and smooth edges. Where phones start.</p>
+            </div>
+            <div class="span-6 quality">
+              <img
+                src="../assets/img/skgfx-q-high.webp"
+                alt="The same console at High, with brighter, warmer light"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+              <h3 class="t-sub">High</h3>
+              <p class="muted">Adds bounced light and a little haze, with finer lighting.</p>
+            </div>
+            <div class="span-6 quality">
+              <img
+                src="../assets/img/skgfx-q-ultra.webp"
+                alt="The same console at Ultra, with blue light in the air behind the knight"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+              <h3 class="t-sub">Ultra</h3>
+              <p class="muted">Everything, at its finest. For strong graphics chips.</p>
+            </div>
+          </div>
+          <div style="margin-top: clamp(32px, 4vw, 56px)">
+            <div class="compare">
+              <img
+                src="../assets/img/skgfx-android-off.webp"
+                alt="A knight by the consoles of the Arcade in the Android app with shader effects off"
+                width="1440"
+                height="810"
+                loading="lazy"
+              />
+              <div class="compare__after">
+                <img
+                  src="../assets/img/skgfx-android-on.webp"
+                  alt="The same spot with shader effects on: the screens glow, and warm light falls on the tiles and pipes"
+                  width="1440"
+                  height="810"
+                  loading="lazy"
+                />
+              </div>
+              <span class="compare__tag compare__tag--l">Effects off</span
+              ><span class="compare__tag compare__tag--r">Effects on</span>
+              <div class="compare__line" aria-hidden="true"></div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Compare shader effects off with on, Android"
+              />
+            </div>
+            <p class="muted t-small" style="margin-top: 12px">
+              The Android app in an emulator, cropped: shader effects off, then on at Ultra.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="p-h">
+        <div class="wrap">
+          <div class="head copy">
+            <h2 class="t-title" id="p-h">Around Haven.</h2>
+            <p class="t-lead">
+              Drag each picture. Desktop game, without the HUD: shader effects off, then on at Ultra.
+            </p>
+          </div>
+          <div class="grid">
+            <div class="span-6">
+              <div class="compare">
+                <img
+                  src="../assets/img/skgfx-town-square-off.webp"
+                  alt="A knight in the snowy Town Square with shader effects off"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                />
+                <div class="compare__after">
+                  <img
+                    src="../assets/img/skgfx-town-square-on.webp"
+                    alt="The same spot with shader effects on: the leaves stand out and shadows fall across the stones"
+                    width="1200"
+                    height="675"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="compare__tag compare__tag--l">Off</span
+                ><span class="compare__tag compare__tag--r">On</span>
+                <div class="compare__line" aria-hidden="true"></div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label="Compare shader effects off with on, Town Square"
+                />
+              </div>
+              <h3 class="t-sub" style="margin-top: 16px">Town Square</h3>
+            </div>
+            <div class="span-6">
+              <div class="compare">
+                <img
+                  src="../assets/img/skgfx-garrison-off.webp"
+                  alt="A knight in the Garrison with shader effects off"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                />
+                <div class="compare__after">
+                  <img
+                    src="../assets/img/skgfx-garrison-on.webp"
+                    alt="The same spot with shader effects on: darker grates and shadows under the stairs and along the hedges"
+                    width="1200"
+                    height="675"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="compare__tag compare__tag--l">Off</span
+                ><span class="compare__tag compare__tag--r">On</span>
+                <div class="compare__line" aria-hidden="true"></div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label="Compare shader effects off with on, Garrison"
+                />
+              </div>
+              <h3 class="t-sub" style="margin-top: 16px">Garrison</h3>
+            </div>
+            <div class="span-6">
+              <div class="compare">
+                <img
+                  src="../assets/img/skgfx-training-hall-off.webp"
+                  alt="A knight in the Training Hall with shader effects off"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                />
+                <div class="compare__after">
+                  <img
+                    src="../assets/img/skgfx-training-hall-on.webp"
+                    alt="The same spot with shader effects on: the lamps and the hot metal glow onto the floor"
+                    width="1200"
+                    height="675"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="compare__tag compare__tag--l">Off</span
+                ><span class="compare__tag compare__tag--r">On</span>
+                <div class="compare__line" aria-hidden="true"></div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label="Compare shader effects off with on, Training Hall"
+                />
+              </div>
+              <h3 class="t-sub" style="margin-top: 16px">Training Hall</h3>
+            </div>
+            <div class="span-6">
+              <div class="compare">
+                <img
+                  src="../assets/img/skgfx-bazaar-off.webp"
+                  alt="A knight in the Bazaar with shader effects off"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                />
+                <div class="compare__after">
+                  <img
+                    src="../assets/img/skgfx-bazaar-on.webp"
+                    alt="The same spot with shader effects on: deeper colours, and shadows under the knight and the merchants"
+                    width="1200"
+                    height="675"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="compare__tag compare__tag--l">Off</span
+                ><span class="compare__tag compare__tag--r">On</span>
+                <div class="compare__line" aria-hidden="true"></div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label="Compare shader effects off with on, Bazaar"
+                />
+              </div>
+              <h3 class="t-sub" style="margin-top: 16px">Bazaar</h3>
             </div>
           </div>
         </div>
@@ -162,7 +398,7 @@
               <h3 class="t-sub">On desktop</h3>
               <p class="muted" style="margin-top: 8px">
                 A Java agent, Java 24 or newer, that rewrites a few stable LWJGL calls so the game renders off-screen.
-                It keeps working across game updates. Experimental: frame generation.
+                It keeps working across game updates.
               </p>
             </div>
           </div>
@@ -207,7 +443,19 @@
                 </tr>
                 <tr>
                   <th scope="row"><code>skgfx.fx</code></th>
-                  <td>Experimental post-processing of the 3D scene.</td>
+                  <td>Set to true for the shader effects.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>skgfx.fx.quality</code></th>
+                  <td>low, medium, high (default) or ultra.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>skgfx.fx.preset</code></th>
+                  <td>The look: balanced (default), crisp, cinematic or ink.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>skgfx.fg</code></th>
+                  <td>Set to true for frame generation.</td>
                 </tr>
               </tbody>
             </table>

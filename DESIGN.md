@@ -21,7 +21,7 @@ From the `brand` repository (`assets/brand/colors.json`), set in `:root` of `sit
 - One button pair (primary filled pink, secondary outline), one card recipe, one link look.
 - No captions under pictures. Credits live in one footer line.
 - Motion: the home hero scene crossfade, the SKradle window slides, the skgfx slider (user-driven), hover and press feedback. Everything stops under `prefers-reduced-motion` (still image) and off-screen.
-- Captures show no status bar, clock, account name or release number. skgfx before/after is an illustration made from game art and says so.
+- Captures show no status bar, clock, account name or release number. skgfx pictures are real game captures of the same spot, without other players' names, and the line under a slider says how they were taken.
 - Copy: plain, category first. No release version numbers. The disclaimer line sits in every footer.
 - No third-party requests, except the Downloads page asking the GitHub API for the newest release. No analytics.
 

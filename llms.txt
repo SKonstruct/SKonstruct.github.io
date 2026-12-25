@@ -8,7 +8,7 @@ The launchers run the real Spiral Knights client. No game files ship with them: 
 
 - [SKapsule](https://skonstruct.github.io/skapsule/): the real desktop client on Android 8.0 or newer (arm64) and on iPhone and iPad with iOS or iPadOS 17.4 or newer. Touch and controller input, Steam or web sign-in, mods, custom servers. iOS needs JIT, set up inside the app.
 - [SKradle](https://skonstruct.github.io/skradle/): a desktop launcher for Windows 10 and 11, macOS 13 or newer and Linux x64. Mods, servers (including one hosted locally), the game's editors. Test builds only.
-- [skgfx](https://skonstruct.github.io/skgfx/): render scale, sharpening, a sharp HUD and an FPS counter for the launchers. A C pass on mobile, a Java agent (Java 24 or newer) on desktop.
+- [skgfx](https://skonstruct.github.io/skgfx/): shader effects (four quality levels), render scale, sharpening, a sharp HUD and an FPS counter for the launchers. A C pass on mobile, a Java agent (Java 24 or newer) on desktop.
 
 ## Install
 

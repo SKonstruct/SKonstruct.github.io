@@ -1040,6 +1040,20 @@ h3 {
   line-height: 1.7;
 }
 
+/* skgfx quality levels */
+.quality img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-2);
+}
+.quality h3 {
+  margin-top: 16px;
+}
+.quality p {
+  margin-top: 4px;
+}
+
 /* skgfx compare slider */
 .compare {
   --pos: 50%;
@@ -1053,6 +1067,7 @@ h3 {
 }
 .compare img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   pointer-events: none;
