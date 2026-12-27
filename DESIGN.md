@@ -8,7 +8,7 @@ A launcher at night, lit by the game's own colour. Near-black ground, pink as th
 
 ## Tokens
 
-From the `brand` repository (`assets/brand/colors.json`), set in `:root` of `site.css`:
+From `brand/tokens/colors.json`, set in `:root` of `site.css`:
 
 - Ground `#0e0e0e`, panel `#161616`, raised `#212121`, hairline `rgb(255 255 255 / .09)`, ink `#f5f5f5`, muted `#a6a6a6`.
 - Pink `#ab4a81` for fills with white labels (5.2:1); `#e08bbb` for pink text on dark.

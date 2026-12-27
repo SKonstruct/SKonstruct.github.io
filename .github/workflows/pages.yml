@@ -3,9 +3,9 @@ name: Pages
 on:
   push:
     branches: [main]
-  # Picks up new screenshots and brand files from the other repos.
+  # Picks up new screenshots from the app repos.
   schedule:
-    - cron: "30 4 * * 6" # UTC
+    - cron: '30 4 * * 6' # UTC
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
           /usr/bin/python3 scripts/fetch_images.py
       - name: Check the site
-        run: python3 scripts/check.py
+        run: |
+          python3 scripts/check.py
+          python3 scripts/check_brand.py
       - name: Collect the published files
         run: |
           mkdir _site

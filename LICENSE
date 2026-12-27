@@ -2,6 +2,7 @@ Copyright (c) 2026 SirDank
 
 The code in this repository (HTML, CSS, JavaScript and scripts) is licensed under the PolyForm Noncommercial License
 1.0.0, below. The text, images, names and logos are not covered by it: all rights reserved.
+The files in brand/ have their own terms, in brand/LICENSE.
 
 Third-party files keep their own licences: the fonts in assets/fonts (SIL Open Font License), the icons listed in
 assets/icons, and the Spiral Knights art and names (c) Grey Havens, LLC.

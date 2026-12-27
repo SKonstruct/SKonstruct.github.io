@@ -23,12 +23,14 @@ IMAGES = [
         ("SKradle", f"docs/images/{name}.png", f"assets/img/skradle-{name}.webp", None)
         for name in ("home-dark", "servers", "mods", "tools", "settings")
     ),
-    ("brand", "icon/logo.svg", "assets/img/logo.svg", None),
-    ("brand", "icon/logo.svg", "assets/brand/logo.svg", None),
+    ("SKapsule", "docs/images/home.webp", "assets/img/cap-android-home.webp", None),
     *(
-        ("brand", f"icon/{name}.png", f"assets/brand/{name}{suffix}.png", width)
-        for name in ("icon-1024", "icon-1024-light", "icon-1024-tinted")
-        for suffix, width in (("", None), ("-256", 256))
+        ("SKapsule-iOS", f"docs/images/{name}.webp", f"assets/img/cap-ios-{name}.webp", None)
+        for name in ("home", "controls-r", "mods", "server")
+    ),
+    *(
+        ("SKapsule-iOS", f"docs/images/lang-{code}.webp", f"assets/img/lang-{code}.webp", None)
+        for code in "en de es et fr it ja pl pt-BR ru zh-Hans zh-Hant ar".split()
     ),
 ]
 

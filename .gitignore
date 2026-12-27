@@ -11,6 +11,5 @@ node_modules/
 
 # from scripts/fetch_images.py
 assets/img/skradle-*.webp
-assets/img/logo.svg
-assets/brand/*.svg
-assets/brand/*.png
+assets/img/cap-*.webp
+assets/img/lang-*.webp
