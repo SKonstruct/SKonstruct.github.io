@@ -6,14 +6,14 @@
     <title>skgfx: graphics enhancements for Spiral Knights</title>
     <meta
       name="description"
-      content="skgfx adds shader effects, render scale, sharpening, a sharp HUD and an FPS counter to Spiral Knights. Shared by SKapsule and SKradle."
+      content="skgfx adds render scale, sharpening, a sharp HUD, an FPS counter and experimental shader effects to Spiral Knights. Shared by SKapsule and SKradle."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SKonstruct" />
     <meta property="og:title" content="skgfx: graphics enhancements for Spiral Knights" />
     <meta
       property="og:description"
-      content="skgfx adds shader effects, render scale, sharpening, a sharp HUD and an FPS counter to Spiral Knights. Shared by SKapsule and SKradle."
+      content="skgfx adds render scale, sharpening, a sharp HUD, an FPS counter and experimental shader effects to Spiral Knights. Shared by SKapsule and SKradle."
     />
     <meta property="og:image" content="https://skonstruct.github.io/share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -65,8 +65,8 @@
             <div class="span-8 phero__text">
               <h1 class="t-hero" id="h">Graphics enhancements for Spiral Knights</h1>
               <p class="t-lead">
-                skgfx adds shader effects, render scale, sharpening, a sharp HUD and an FPS counter. The Android and iOS
-                apps and SKradle share it.
+                skgfx adds render scale, sharpening, a sharp HUD, an FPS counter and experimental shader effects. The
+                Android and iOS apps and SKradle share it.
               </p>
               <div class="btn-row">
                 <a class="btn btn--primary" href="https://github.com/SKonstruct/skgfx">See skgfx on GitHub</a
@@ -159,8 +159,8 @@
           <div class="head copy">
             <h2 class="t-title" id="e-h">Shader effects, four levels.</h2>
             <p class="t-lead">
-              Shadows, light and colour worked out from the scene's own depth, drawn under the HUD. On by default in the
-              Android and iOS apps, one switch away on the desktop.
+              Shadows, light and colour worked out from the scene's own depth, drawn under the HUD. Experimental and off
+              by default: turn them on in the settings of the app or SKradle.
             </p>
           </div>
           <div class="grid">
@@ -174,7 +174,7 @@
                 loading="lazy"
               />
               <h3 class="t-sub">Low</h3>
-              <p class="muted">Contact shadows, glow and colour. The lightest on the GPU.</p>
+              <p class="muted">Contact shadows, glow and colour. The lightest on the GPU, and the default on phones.</p>
             </div>
             <div class="span-6 quality">
               <img
@@ -186,7 +186,7 @@
                 loading="lazy"
               />
               <h3 class="t-sub">Medium</h3>
-              <p class="muted">Adds shadows, lamplight and smooth edges. Where phones start.</p>
+              <p class="muted">Adds shadows, lamplight and smooth edges.</p>
             </div>
             <div class="span-6 quality">
               <img
@@ -459,7 +459,7 @@
                 </tr>
                 <tr>
                   <th scope="row"><code>skgfx.fx</code></th>
-                  <td>Set to true for the shader effects.</td>
+                  <td>Set to true for the shader effects (experimental).</td>
                 </tr>
                 <tr>
                   <th scope="row"><code>skgfx.fx.quality</code></th>
