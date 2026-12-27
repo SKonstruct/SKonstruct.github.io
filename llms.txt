@@ -13,7 +13,7 @@ The launchers run the real Spiral Knights client. No game files ship with them: 
 ## Install
 
 - [Downloads](https://skonstruct.github.io/downloads/): the Android APK, the iOS AltStore or SideStore source, and the newest SKradle test builds per platform.
-- [Install on iPhone and iPad](https://skonstruct.github.io/skapsule/#sideload): with a free Apple ID through SideStore (recommended, a computer once), AltStore Classic, Sideloadly, or BariStore (no computer on iOS 27 or later). Shared free certificates do not work, because JIT needs get-task-allow.
+- [Install on iPhone and iPad](https://skonstruct.github.io/skapsule/#sideload): with a free Apple ID through SideStore (recommended, a computer once), AltStore Classic, Sideloadly, or SideInstaller (no computer on iOS 27 or later). Shared free certificates do not work, because JIT needs get-task-allow.
 - [Questions](https://skonstruct.github.io/faq/): accounts, JIT on iOS, sideloading, Steam sign-in, mods and servers, logs.
 
 ## Source and help
