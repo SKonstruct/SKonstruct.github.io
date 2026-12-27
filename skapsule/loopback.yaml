@@ -1,0 +1,13 @@
+# SKapsule's loopback profile for Clash Mi. What the device sends to 10.7.0.1 comes back to the device itself, which is how
+# SKapsule turns on JIT; everything else goes out as usual. No proxy, no server. SKapsule for iOS has this address
+# built in: do not move or remove the file.
+mode: rule
+proxies: []
+rules:
+  - MATCH,DIRECT
+tun:
+  enable: true
+  stack: gvisor
+  auto-route: true
+  loopback-address:
+    - 10.7.0.1

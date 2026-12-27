@@ -343,8 +343,8 @@
             <div class="span-6 stack" id="ios">
               <h3 class="t-sub">iPhone and iPad</h3>
               <p class="muted">
-                Add the source in AltStore or SideStore, install SKapsule from it and get updates automatically. Or
-                install SKapsule.ipa from Releases.
+                You install SKapsule with your own Apple ID; a free one is enough. Add this source in SideStore,
+                AltStore Classic or BariStore, then install SKapsule from it.
               </p>
               <div class="urlbox">
                 <code>https://raw.githubusercontent.com/SirDank/sources/main/apps.json</code
@@ -361,7 +361,122 @@
                 <li><b>Space</b><span>About 1.5 GB free; the game is about 440 MB</span></li>
                 <li><b>Needed</b><span>JIT, set up inside the app</span></li>
               </ul>
+              <a class="btn btn--primary" href="#sideload"
+                ><img class="ico" src="../assets/icons/apple.svg" alt="" width="20" height="20" />Show me how</a
+              >
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sideload" aria-labelledby="side-h">
+        <div class="wrap grid">
+          <div class="span-5 stack">
+            <h2 class="t-title" id="side-h">Get it onto your iPhone or iPad.</h2>
+            <p class="t-lead">Four free tools do it. Pick the one that fits what you have.</p>
+            <ul class="dl-list">
+              <li>
+                <b>7 days</b
+                ><span
+                  >With a free Apple ID an app runs for a week, then needs a refresh. Your game and settings stay.</span
+                >
+              </li>
+              <li>
+                <b>3 apps</b><span>You can have three at a time. SideStore or AltStore itself takes one place.</span>
+              </li>
+              <li>
+                <b>Extensions</b><span>If a tool asks, keep the app extensions. SKapsule needs its JIT helper.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="span-7 qa">
+            <details open>
+              <summary>A computer you can use once: SideStore (recommended)</summary>
+              <div>
+                <ol class="steps">
+                  <li>
+                    <strong>Install iloader on the computer</strong
+                    ><span
+                      >Windows, macOS or Linux, from <a class="link" href="https://iloader.app">iloader.app</a>. Windows
+                      also needs iTunes.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Install SideStore</strong
+                    ><span
+                      >Connect the device by cable, sign in with your Apple ID and choose Install SideStore (Stable).
+                      Below iOS 27, also choose Manage Pairing File, then Export, and send the file to your
+                      device.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Allow it</strong
+                    ><span
+                      >In Settings, General, VPN &amp; Device Management, trust your Apple ID. Then turn on Developer
+                      Mode in Privacy &amp; Security.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Finish SideStore's setup</strong
+                    ><span
+                      >Follow <a class="link" href="https://docs.sidestore.io/docs/installation/install">its guide</a>.
+                      It uses a small VPN app to refresh.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Install SKapsule</strong
+                    ><span
+                      >Add the source above in SideStore and install SKapsule. Refresh every few days; no computer
+                      needed.</span
+                    >
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <details>
+              <summary>A PC or Mac that is often on at home: AltStore Classic</summary>
+              <div>
+                <p>
+                  Install AltServer and AltStore with the guide for
+                  <a class="link" href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows"
+                    >Windows</a
+                  >
+                  or
+                  <a class="link" href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos">Mac</a>,
+                  add the source above and install SKapsule. It refreshes over your Wi-Fi while AltServer runs. AltStore
+                  PAL is a different store and cannot install SKapsule.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>A PC or Mac, without a store app: Sideloadly</summary>
+              <div>
+                <p>
+                  Get <a class="link" href="https://sideloadly.io">Sideloadly</a> and SKapsule.ipa from
+                  <a class="link" href="../downloads/#ios">Downloads</a>. Connect the device, drop the file in, enter
+                  your Apple ID and turn on automatic refresh. For an update, sideload the new file over the old one.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>No computer, on iOS 27 or later: BariStore</summary>
+              <div>
+                <p>
+                  <a class="link" href="https://barismd.github.io/BariStore/">BariStore</a> runs inside the free app
+                  a-Shell and does everything on the device. Follow its page, then add the source above. It is a young
+                  project, and we have not tested SKapsule with it.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>What to avoid</summary>
+              <div>
+                <p>
+                  Signers and websites that offer free certificates and need no Apple ID. Apple revokes those
+                  certificates without warning, and such installs cannot use JIT, so the game is too slow to play.
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -370,32 +485,55 @@
         <div class="wrap grid">
           <div class="span-5 stack">
             <h2 class="t-title" id="jit-h">Enable JIT on iOS.</h2>
-            <p class="t-lead">Without JIT the game is too slow to play. Pick one way; SKapsule walks you through it.</p>
+            <p class="t-lead">
+              Without JIT the game is too slow to play. Set it up once in JIT Setup, in the sidebar; after that one tap
+              turns it on.
+            </p>
+            <p class="muted">
+              Already using StikDebug? SKapsule works with it too. Before iOS 26, TrollStore or a jailbreak also works.
+            </p>
           </div>
-          <div class="span-7">
+          <div class="span-7 stack">
             <ol class="steps">
               <li>
-                <strong>Built in</strong
+                <strong>Pair</strong
                 ><span
-                  >Pair on the device (iOS 27 or later) or import a pairing file, turn on Developer Mode, connect
-                  LocalDevVPN and tap Enable JIT.</span
+                  >On iOS 27 or later, tap Start pairing, then choose Pair with SKapsule in Settings, Privacy &amp;
+                  Security, Developer Mode and enter the code. Below iOS 27, choose the pairing file you exported from
+                  iloader.</span
                 >
               </li>
               <li>
-                <strong>With StikDebug</strong
+                <strong>Connect the VPN</strong
                 ><span
-                  >Install StikDebug, then tap Enable JIT in SKapsule. It hands StikDebug its script in the same
-                  request.</span
+                  >Install the free app <a class="link" href="https://apps.apple.com/app/id6744321968">Clash Mi</a>, add
+                  SKapsule's profile and connect. The VPN only points back at your own device; no server is involved. If
+                  you already have LocalDevVPN, use that.</span
                 >
               </li>
               <li>
-                <strong>TrollStore or a jailbreak</strong
-                ><span
-                  >Before iOS 26 these work without a pairing file. From iOS 26 JIT needs a debugger that stays
-                  attached.</span
-                >
+                <strong>Turn it on</strong
+                ><span>Tap Check setup, then Enable JIT. The first time takes a few minutes.</span>
               </li>
             </ol>
+            <a
+              class="btn"
+              href="clashmi://install-config?url=https%3A%2F%2Fskonstruct.github.io%2Fskapsule%2Floopback.yaml&amp;name=SKapsule"
+              >Add SKapsule's profile to Clash Mi</a
+            >
+            <p class="muted t-small">
+              Open this page on the device. Or add the address yourself in Clash Mi, under Add Profile Link:
+            </p>
+            <div class="urlbox">
+              <code>https://skonstruct.github.io/skapsule/loopback.yaml</code
+              ><button
+                class="btn btn--sm"
+                type="button"
+                data-copy="https://skonstruct.github.io/skapsule/loopback.yaml"
+              >
+                Copy
+              </button>
+            </div>
           </div>
         </div>
       </section>

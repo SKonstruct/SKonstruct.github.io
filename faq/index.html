@@ -150,6 +150,33 @@
           <div class="span-4"><h2 class="t-title" id="ios-h">iPhone and iPad</h2></div>
           <div class="span-8 qa">
             <details>
+              <summary>How do I install it without a jailbreak?</summary>
+              <div>
+                <p>
+                  With your own Apple ID; a free one is enough. SideStore is our pick if you can use a computer once.
+                  <a class="link" href="../skapsule/#sideload">All four ways, step by step</a>
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Why did SKapsule stop opening after a week?</summary>
+              <div>
+                <p>
+                  Apps installed with a free Apple ID run for seven days. Refresh SKapsule in the tool you installed it
+                  with. Do not delete it: that removes the downloaded game and your settings.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>The tool says my Apple ID is wrong. Is it?</summary>
+              <div>
+                <p>
+                  Often not. Apple changes its sign-in now and then, and the tools need an update. Install their newest
+                  version and try again later instead of many times in a row.
+                </p>
+              </div>
+            </details>
+            <details>
               <summary>Why does iOS need JIT?</summary>
               <div>
                 <p>
@@ -159,26 +186,41 @@
               </div>
             </details>
             <details>
+              <summary>Why does it need a VPN app, and is it safe?</summary>
+              <div>
+                <p>
+                  iOS lets an app reach the device's own debugging service only through a VPN. SKapsule's profile points
+                  one address back at your device and sends everything else out as usual. No server is involved.
+                  <a class="link" href="../skapsule/#jit">How to set it up</a>
+                </p>
+              </div>
+            </details>
+            <details>
               <summary>What does get-task-allow mean?</summary>
               <div>
                 <p>
                   It is the entitlement that lets a debugger attach and enable JIT. Sideloading with your own Apple ID
-                  keeps it; some signing services remove it.
+                  keeps it. Shared free certificates and some signing services remove it, so reinstall with SideStore,
+                  AltStore Classic or Sideloadly.
                 </p>
               </div>
             </details>
             <details>
               <summary>How many app IDs does it use?</summary>
               <div>
-                <p>On a free Apple ID, two of your three: one for the app and one for its built-in JIT helper.</p>
+                <p>
+                  A free Apple ID can create ten a week, and SKapsule uses two: one for the app and one for its built-in
+                  JIT helper. It counts as one of your three sideloaded apps.
+                </p>
               </div>
             </details>
             <details>
               <summary>JIT never turns green. What now?</summary>
               <div>
                 <p>
-                  Restart the device, or reset the Developer Disk Image on the Enable page. If you use StikDebug, update
-                  it.
+                  Check that the VPN is connected; in Clash Mi, the SKapsule profile must be chosen. Only one VPN can be
+                  on at a time. Then restart the device, or reset the Developer Disk Image on the Enable page. If you
+                  use StikDebug, update it.
                 </p>
               </div>
             </details>
