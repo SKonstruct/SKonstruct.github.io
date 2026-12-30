@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gethooked: write code mods for Spiral Knights</title>
+    <meta
+      name="description"
+      content="gethooked runs code mods in Spiral Knights that keep working when the game updates. The guide, the API and a template to write one."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SKonstruct" />
+    <meta property="og:title" content="gethooked: write code mods for Spiral Knights" />
+    <meta
+      property="og:description"
+      content="gethooked runs code mods in Spiral Knights that keep working when the game updates. The guide, the API and a template to write one."
+    />
+    <meta property="og:image" content="https://skonstruct.github.io/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The SKonstruct glyph on a black gradient" />
+    <meta property="og:url" content="https://skonstruct.github.io/gethooked/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://skonstruct.github.io/share.jpg" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0e0e0e" />
+    <link rel="canonical" href="https://skonstruct.github.io/gethooked/" />
+    <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip" href="#main">Skip to content</a>
+        <a class="brand" href="../" aria-label="SKonstruct home"
+          ><img src="../brand/icon/logo.svg" alt="" width="17" height="24" /><span>SKonstruct</span></a
+        >
+        <nav class="nav__links" id="menu" aria-label="Main">
+          <div class="nav__group">
+            <button class="nav__btn" type="button" aria-expanded="false" aria-controls="projects">Projects</button>
+            <div class="nav__panel" id="projects">
+              <a href="../skapsule/">SKapsule<small>Spiral Knights on Android and iOS</small></a>
+              <a href="../skapsule-nx/">SKapsule-NX<small>Spiral Knights on Nintendo Switch, in testing</small></a>
+              <a href="../skradle/">SKradle<small>A launcher for Windows, macOS and Linux</small></a>
+              <a href="../skgfx/">skgfx<small>Render scale and sharpening, shared by the launchers</small></a>
+              <a href="../code-mods/">Code mods<small>Small extras that run inside the game</small></a>
+              <a href="../gethooked/">gethooked<small>Runs code mods; the guide for writing one</small></a>
+            </div>
+          </div>
+          <a href="../downloads/">Downloads</a>
+          <a href="../faq/">Questions</a>
+          <a href="../brand/">Brand</a>
+        </nav>
+        <a class="btn btn--primary btn--sm nav__cta" href="../downloads/">Download</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="phero" aria-labelledby="h">
+        <div class="wrap grid">
+          <div class="span-8 phero__text">
+            <h1 class="t-hero" id="h">Write mods that survive game updates</h1>
+            <p class="t-lead">
+              gethooked runs mods inside Spiral Knights. A mod uses a small Java API and never names an obfuscated
+              class. gethooked finds the right place in each version of the game by what it does.
+            </p>
+            <div class="jump">
+              <a href="#start">Start</a><a href="#json">mod.json</a><a href="#features">Features</a
+              ><a href="#symbols">Symbols</a><a href="#patches">Patches</a><a href="#check">Check</a
+              ><a href="#rules">Rules</a>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#start">Start a mod</a
+              ><a class="btn" href="api/com/sirdank/gethooked/api/ModContext.html">Read the API</a
+              ><a class="btn" href="https://github.com/SKonstruct/gethooked">See gethooked on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="start" aria-labelledby="start-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="start-h">Start a mod.</h2></div>
+          <div class="span-8 stack">
+            <p>
+              Copy the <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/template">template</a>.
+              You need a JDK 24 or newer and Gradle. This is a whole mod:
+            </p>
+            <pre class="codeblock" tabindex="0" role="region" aria-label="Example mod">
+package mymod;
+
+import com.sirdank.gethooked.api.Mod;
+import com.sirdank.gethooked.api.ModContext;
+
+public final class MyMod implements Mod {
+    @Override public void start(ModContext game) {
+        ModContext.HudText line = game.hudLine("");
+        game.onPlace(place -&gt; line.set(game.settings().get("greeting")));
+        game.command("mymod", words -&gt; "It works" + (words.isEmpty() ? "." : ": " + words));
+    }
+}</pre>
+            <p>and this is its <code>mod.json</code>:</p>
+            <pre class="codeblock" tabindex="0" role="region" aria-label="Example mod.json">
+{"mod": {
+  "type": "code", "api": 1, "loader": "2.0.0", "id": "my-mod", "name": "My mod", "version": "1.0.0",
+  "author": "you", "description": "One sentence for the player: what it does and how to use it.",
+  "commands": [{"command": "/mymod", "does": "Says that it works"}],
+  "entry": "mymod.MyMod",
+  "requires": ["chat.command", "place", "hud"],
+  "settings": [
+    {"key": "greeting", "name": "Greeting", "hint": "Shown next to your knight's name.", "type": "text", "default": "Hello"}
+  ]
+}}</pre>
+            <p>
+              <code>gradle build</code> makes a zip. Drop it on the Mods page of SKradle, switch it on and start the
+              game. In the game, <code>/mods</code> switches it and changes its settings.
+            </p>
+            <p>In a build of your own, take the API from this site:</p>
+            <pre class="codeblock" tabindex="0" role="region" aria-label="Gradle setup">
+repositories {
+    maven("https://skonstruct.github.io/maven")
+}
+dependencies {
+    compileOnly("io.github.skonstruct:gethooked-api:2.0.0")
+}</pre>
+            <p class="muted">
+              The newest version is on the
+              <a class="link" href="https://github.com/SKonstruct/gethooked/releases">Releases page</a>. Small mods to
+              learn from are in
+              <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/loader/samples">samples</a>,
+              larger ones in <a class="link" href="../code-mods/">code mods</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="json" aria-labelledby="json-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="json-h">mod.json.</h2></div>
+          <div class="span-8 stack">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Key list">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Key</th>
+                    <th scope="col">Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>id</code></td>
+                    <td>2 to 64 of a-z, 0-9, - and _. Unique</td>
+                  </tr>
+                  <tr>
+                    <td><code>name</code>, <code>author</code>, <code>description</code>, <code>version</code></td>
+                    <td>shown to the player</td>
+                  </tr>
+                  <tr>
+                    <td><code>api</code></td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td><code>loader</code></td>
+                    <td>the oldest gethooked the mod runs on</td>
+                  </tr>
+                  <tr>
+                    <td><code>entry</code></td>
+                    <td>the class that implements Mod</td>
+                  </tr>
+                  <tr>
+                    <td><code>requires</code></td>
+                    <td>
+                      features and @symbols the mod cannot do without. It stays off, with the reason, where one is
+                      missing
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>uses</code></td>
+                    <td>
+                      what the code reaches for beyond the API: network, files, process, native, reflection, game. A use
+                      that is not listed keeps the mod off
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>settings</code></td>
+                    <td>
+                      the player's choices: key, name, hint, type and default. A type is switch, number (with min and
+                      max), text or choice (with options)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>commands</code></td>
+                    <td>the chat commands for the launcher to list, each with command (as it is typed) and does</td>
+                  </tr>
+                  <tr>
+                    <td><code>after</code>, <code>conflicts</code></td>
+                    <td>ids of mods to start after, or never together with</td>
+                  </tr>
+                  <tr>
+                    <td><code>symbols</code>, <code>patches</code></td>
+                    <td>the mod's own descriptions of parts of the game, and where to hook into them</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="features" aria-labelledby="features-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="features-h">Features.</h2></div>
+          <div class="span-8 stack">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Feature list">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">What for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>place</code>, <code>place.title</code>, <code>level.kind</code></td>
+                    <td>where the player is</td>
+                  </tr>
+                  <tr>
+                    <td><code>tick</code></td>
+                    <td>every frame</td>
+                  </tr>
+                  <tr>
+                    <td><code>keys</code></td>
+                    <td>key presses, read only</td>
+                  </tr>
+                  <tr>
+                    <td><code>hud</code></td>
+                    <td>text on the screen</td>
+                  </tr>
+                  <tr>
+                    <td><code>panel</code>, <code>panel.field</code></td>
+                    <td>windows with texts, buttons, drag handles and text fields</td>
+                  </tr>
+                  <tr>
+                    <td><code>chat.receive</code>, <code>chat.filter</code>, <code>chat.command</code></td>
+                    <td>read lines, hide system lines, add a command that stays on this computer</td>
+                  </tr>
+                  <tr>
+                    <td><code>emote</code>, <code>travel</code></td>
+                    <td>the game's own commands, one for each click of the player</td>
+                  </tr>
+                  <tr>
+                    <td><code>player</code>, <code>status</code>, <code>ping</code></td>
+                    <td>crowns and items, conditions, the delay of the connection</td>
+                  </tr>
+                  <tr>
+                    <td><code>camera</code></td>
+                    <td>the limits of the game's own camera drag</td>
+                  </tr>
+                  <tr>
+                    <td><code>scene</code>, <code>knight</code></td>
+                    <td>objects of the game, to use with symbols</td>
+                  </tr>
+                  <tr>
+                    <td><code>desktop</code></td>
+                    <td>notifications of the computer</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Name the ones you need under <code>requires</code>, or ask <code>game.has("hud")</code> first. The
+              <a class="link" href="api/com/sirdank/gethooked/api/ModContext.html">API pages</a> name the feature of
+              every method. API 1 only grows: nothing in it changes or goes away.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="symbols" aria-labelledby="symbols-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="symbols-h">Symbols.</h2></div>
+          <div class="span-8 stack">
+            <p>
+              Where the API has no answer, a mod can use the game's own objects. A symbol describes a class, method or
+              field by facts that updates keep: names that are not obfuscated, texts, types, who calls whom. All facts
+              must fit exactly one thing in the game. If none or several fit, the mod stays off instead of guessing.
+            </p>
+            <pre class="codeblock" tabindex="0" role="region" aria-label="Example symbol">
+"uses": ["game"],
+"requires": ["@item.title"],
+"symbols": {
+  "item.title": {"kind": "method", "in": "com.threerings.projectx.item.config.ItemConfig",
+                 "params": ["@ctx"], "returns": "String", "calls": ["@ctx.text"]}
+}</pre>
+            <pre class="codeblock" tabindex="0" role="region" aria-label="Example call">
+String name = (String) game.call("item.title", config, ctx);</pre>
+            <p>
+              These are already described. Use them as they are, without a word in <code>mod.json</code> but
+              <code>"uses": ["game"]</code>:
+            </p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Shared symbol list">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Shared symbol</th>
+                    <th scope="col">What it is</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>scene.ctx</code></td>
+                    <td>the context of a scene: the way to nearly everything else</td>
+                  </tr>
+                  <tr>
+                    <td><code>ctx.xlate</code></td>
+                    <td>a text of the game in the player's language: bundle, key</td>
+                  </tr>
+                  <tr>
+                    <td><code>ctx.player</code></td>
+                    <td>the player's own object</td>
+                  </tr>
+                  <tr>
+                    <td><code>ctx.configs</code></td>
+                    <td>the manager of the game's configs</td>
+                  </tr>
+                  <tr>
+                    <td><code>ctx.root</code></td>
+                    <td>the root of the interface</td>
+                  </tr>
+                  <tr>
+                    <td><code>configs</code></td>
+                    <td>its class</td>
+                  </tr>
+                  <tr>
+                    <td><code>configs.get</code></td>
+                    <td>a config: class, reference</td>
+                  </tr>
+                  <tr>
+                    <td><code>reference.new</code></td>
+                    <td>a reference to a config, by name</td>
+                  </tr>
+                  <tr>
+                    <td><code>reference.name</code></td>
+                    <td>the name in it</td>
+                  </tr>
+                  <tr>
+                    <td><code>player.items</code></td>
+                    <td>what the player owns</td>
+                  </tr>
+                  <tr>
+                    <td><code>item.name</code></td>
+                    <td>an item's name: context</td>
+                  </tr>
+                  <tr>
+                    <td><code>item.count</code></td>
+                    <td>how many</td>
+                  </tr>
+                  <tr>
+                    <td><code>item.config</code></td>
+                    <td>an item's config: configs</td>
+                  </tr>
+                  <tr>
+                    <td><code>item.stars</code></td>
+                    <td>the stars of a piece of gear, from its config</td>
+                  </tr>
+                  <tr>
+                    <td><code>knight.actor</code></td>
+                    <td>what the game knows about a drawn knight</td>
+                  </tr>
+                  <tr>
+                    <td><code>knight.model</code></td>
+                    <td>its 3D model</td>
+                  </tr>
+                  <tr>
+                    <td><code>actor.id</code></td>
+                    <td>its number</td>
+                  </tr>
+                  <tr>
+                    <td><code>held</code></td>
+                    <td>what a knight holds, in levels</td>
+                  </tr>
+                  <tr>
+                    <td><code>view.camera</code></td>
+                    <td>the camera of a scene</td>
+                  </tr>
+                  <tr>
+                    <td><code>model</code></td>
+                    <td>the class of 3D models</td>
+                  </tr>
+                  <tr>
+                    <td><code>model.new</code></td>
+                    <td>a new one: context, reference</td>
+                  </tr>
+                  <tr>
+                    <td><code>model.attach</code></td>
+                    <td>hang it on a bone: bone, model</td>
+                  </tr>
+                  <tr>
+                    <td><code>model.detach</code></td>
+                    <td>take it off</td>
+                  </tr>
+                  <tr>
+                    <td><code>model.children</code></td>
+                    <td>what hangs on it</td>
+                  </tr>
+                  <tr>
+                    <td><code>model.dispose</code></td>
+                    <td>free it</td>
+                  </tr>
+                  <tr>
+                    <td><code>vector.new</code></td>
+                    <td>a point: x, y, z</td>
+                  </tr>
+                  <tr>
+                    <td><code>quaternion.new</code></td>
+                    <td>a turn: x, y, z, w</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="patches" aria-labelledby="patches-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="patches-h">Patches.</h2></div>
+          <div class="span-8 stack">
+            <p>
+              A patch runs your code when a method of the game starts (<code>enter</code>) or ends (<code>exit</code>).
+            </p>
+            <pre class="codeblock" tabindex="0" role="region" aria-label="Example patch">
+"patches": {
+  "scale": {"in": "@map.scale", "at": "exit", "result": true}
+}</pre>
+            <pre class="codeblock" tabindex="0" role="region" aria-label="Example patch handler">
+game.onPatch("scale", (self, args) -&gt; new ModContext.Answer((float) args[0] * 1.25f));</pre>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Fact list">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Fact</th>
+                    <th scope="col">Allows</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>cancel</code></td>
+                    <td>at enter: answer in place of the method</td>
+                  </tr>
+                  <tr>
+                    <td><code>args</code></td>
+                    <td>at enter: change what the method is given</td>
+                  </tr>
+                  <tr>
+                    <td><code>result</code></td>
+                    <td>at exit: change what it returns</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              A value of the wrong type never reaches the game. A mod that fails three times is switched off, and the
+              game goes on.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="check" aria-labelledby="check-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="check-h">Check it.</h2></div>
+          <div class="span-8 stack">
+            <p>Ask gethooked what it finds in your game, without starting it:</p>
+            <pre class="codeblock" tabindex="0" role="region" aria-label="Check command">
+java -jar gethooked.jar check --game "&lt;folder of Spiral Knights&gt;" my-mod.zip</pre>
+            <p>
+              It prints each symbol with the place it stands for, and why the mod would stay off. In the template,
+              <code>gradle checkMod -Pgame="&lt;folder&gt;"</code> does the same.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="rules" aria-labelledby="rules-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="rules-h">Rules.</h2></div>
+          <div class="span-8 stack">
+            <ul class="dl-list">
+              <li>
+                <b>Never play for the player</b
+                ><span>Mods cannot make input, and may not touch the code that handles it.</span>
+              </li>
+              <li>
+                <b>Never talk to the server</b
+                ><span
+                  >No chat, no packets, no requests the player did not make. The network code is closed to patches and
+                  calls.</span
+                >
+              </li>
+              <li>
+                <b>Never show more</b
+                ><span>A mod must not show what the game keeps from the player, such as more of the map.</span>
+              </li>
+              <li>
+                <b>Say what you use</b
+                ><span
+                  >Files, network and the like are listed in <code>mod.json</code> and shown to the player before the
+                  mod runs.</span
+                >
+              </li>
+            </ul>
+            <p>
+              To have a mod listed for everyone, open a pull request at
+              <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods">gethooked</a>. It has to be
+              your own work and hold no files from the game.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div>
+            <a class="brand" href="../" aria-label="SKonstruct home"
+              ><img src="../brand/icon/logo.svg" alt="" width="17" height="24" /><span>SKonstruct</span></a
+            >
+            <p class="muted t-small" style="margin-top: 16px; max-width: 18rem">Launchers for Spiral Knights.</p>
+          </div>
+          <div>
+            <h2>Projects</h2>
+            <ul>
+              <li><a href="../skapsule/">SKapsule</a></li>
+              <li><a href="../skapsule-nx/">SKapsule-NX</a></li>
+              <li><a href="../skradle/">SKradle</a></li>
+              <li><a href="../skgfx/">skgfx</a></li>
+              <li><a href="../code-mods/">Code mods</a></li>
+              <li><a href="../gethooked/">gethooked</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <ul>
+              <li><a href="../downloads/">Downloads</a></li>
+              <li><a href="../faq/">Questions</a></li>
+              <li><a href="https://dankware.alwaysdata.net/discord">Discord</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Code</h2>
+            <ul>
+              <li><a href="https://github.com/SKonstruct">GitHub</a></li>
+              <li><a href="https://github.com/SKonstruct/SKapsule/issues">Report a bug</a></li>
+              <li><a href="../brand/">Brand</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="../legal/#disclaimer">Disclaimer</a></li>
+              <li><a href="../legal/#privacy">Privacy</a></li>
+              <li><a href="../legal/#licences">Licences</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <p>
+            © 2026 SKonstruct. Unofficial fan project. Not affiliated with Grey Havens. Spiral Knights © Grey Havens,
+            LLC.
+          </p>
+          <p>Spiral Knights art © Grey Havens, LLC</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

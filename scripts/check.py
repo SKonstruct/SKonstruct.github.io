@@ -17,7 +17,10 @@ SKIP = {"starter.reference.html"}
 pages = sorted(
     p
     for p in ROOT.rglob("*.html")
-    if p.name not in SKIP and not any(x in p.parts for x in ("assets", ".taste-skill", "shots", "node_modules"))
+    # gethooked/api is written by javadoc
+    if p.name not in SKIP
+    and not p.is_relative_to(ROOT / "gethooked" / "api")
+    and not any(x in p.parts for x in ("assets", ".taste-skill", "shots", "node_modules"))
 )
 errors = []
 
@@ -26,7 +29,8 @@ class P(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.imgs, self.loads, self.text = set(), [], [], [], []
-        self.skip = 0
+        self.prose = []  # the text outside code samples, which may name a version
+        self.skip = self.pre = 0
         self.header = self.footer = None
         self.depth = []
 
@@ -48,14 +52,18 @@ class P(HTMLParser):
                 self.loads.append(a.get("src") or a.get("href"))
         if tag in ("script", "style"):
             self.skip += 1
+        self.pre += tag == "pre"
 
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
             self.skip -= 1
+        self.pre -= tag == "pre"
 
     def handle_data(self, d):
         if not self.skip:
             self.text.append(d)
+            if not self.pre:
+                self.prose.append(d)
 
 
 def region(src, tag):
@@ -91,7 +99,7 @@ for page, (p, src) in parsed.items():
     for bad in ("SEGA", "KnightLauncher", "Knight Launcher"):
         if bad.lower() in src.lower():
             errors.append(f"{rel}: mentions {bad}")
-    for m in re.finditer(r"\bv?\d+\.\d+\.\d+\b", text):
+    for m in re.finditer(r"\bv?\d+\.\d+\.\d+\b", " ".join(p.prose)):
         errors.append(f"{rel}: release number in the copy: {m.group(0)}")
     for img in p.imgs:
         if "alt" not in img:
@@ -114,7 +122,7 @@ for page, (p, src) in parsed.items():
         if u.path == "/":
             target = ROOT / "index.html"
         if not target.exists():
-            errors.append(f"{rel}: broken link {href}")
+            errors.append(f"{rel}: broken link {href} (scripts/fetch_gethooked.py writes gethooked/api)")
             continue
         if u.fragment and target.suffix == ".html":
             t = parsed.get(target)

@@ -3,7 +3,7 @@ name: Pages
 on:
   push:
     branches: [main]
-  # Picks up new screenshots from the app repos.
+  # Picks up new screenshots and packages from the other repos.
   schedule:
     - cron: '30 4 * * 6' # UTC
   workflow_dispatch:
@@ -29,6 +29,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
           /usr/bin/python3 scripts/fetch_images.py
+      - name: Fetch gethooked's API docs and packages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_gethooked.py
       - name: Check the site
         run: |
           python3 scripts/check.py
@@ -36,7 +40,7 @@ jobs:
       - name: Collect the published files
         run: |
           mkdir _site
-          cp -R index.html 404.html favicon.svg share.jpg robots.txt sitemap.xml llms.txt .nojekyll assets skapsule skradle skgfx downloads faq brand legal _site/
+          cp -R index.html 404.html favicon.svg share.jpg robots.txt sitemap.xml llms.txt .nojekyll assets skapsule skapsule-nx skradle skgfx code-mods gethooked maven downloads faq brand legal _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

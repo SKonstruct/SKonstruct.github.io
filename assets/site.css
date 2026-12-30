@@ -627,6 +627,7 @@ h3 {
 }
 .win__body img {
   width: 100%;
+  height: auto;
 }
 .slides > img {
   position: absolute;
@@ -1023,8 +1024,20 @@ h3 {
   color: var(--muted);
   font-weight: 500;
 }
+.table-scroll {
+  overflow-x: auto;
+}
+.table--named th:first-child {
+  width: 13rem;
+}
+@media (max-width: 599px) {
+  .table--named th:first-child {
+    width: 8rem;
+  }
+}
 .table code,
-.codeblock {
+.codeblock,
+.section :not(pre) > code {
   font-family: var(--mono);
   font-size: 0.875rem;
 }
@@ -1038,6 +1051,10 @@ h3 {
   border-radius: var(--r-1);
   color: #d9d9d9;
   line-height: 1.7;
+}
+.stack > * + .codeblock,
+.stack > * + .dl-list {
+  margin-top: 16px;
 }
 
 /* skgfx quality levels */

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code mods for Spiral Knights</title>
+    <meta
+      name="description"
+      content="Small extras that run inside Spiral Knights and keep working when it updates: timers, screen layout, chat log, emotes and more. In trial, for SKradle."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SKonstruct" />
+    <meta property="og:title" content="Code mods for Spiral Knights" />
+    <meta
+      property="og:description"
+      content="Small extras that run inside Spiral Knights and keep working when it updates: timers, screen layout, chat log, emotes and more. In trial, for SKradle."
+    />
+    <meta property="og:image" content="https://skonstruct.github.io/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The SKonstruct glyph on a black gradient" />
+    <meta property="og:url" content="https://skonstruct.github.io/code-mods/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://skonstruct.github.io/share.jpg" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0e0e0e" />
+    <link rel="canonical" href="https://skonstruct.github.io/code-mods/" />
+    <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <script src="../assets/site.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip" href="#main">Skip to content</a>
+        <a class="brand" href="../" aria-label="SKonstruct home"
+          ><img src="../brand/icon/logo.svg" alt="" width="17" height="24" /><span>SKonstruct</span></a
+        >
+        <nav class="nav__links" id="menu" aria-label="Main">
+          <div class="nav__group">
+            <button class="nav__btn" type="button" aria-expanded="false" aria-controls="projects">Projects</button>
+            <div class="nav__panel" id="projects">
+              <a href="../skapsule/">SKapsule<small>Spiral Knights on Android and iOS</small></a>
+              <a href="../skapsule-nx/">SKapsule-NX<small>Spiral Knights on Nintendo Switch, in testing</small></a>
+              <a href="../skradle/">SKradle<small>A launcher for Windows, macOS and Linux</small></a>
+              <a href="../skgfx/">skgfx<small>Render scale and sharpening, shared by the launchers</small></a>
+              <a href="../code-mods/">Code mods<small>Small extras that run inside the game</small></a>
+              <a href="../gethooked/">gethooked<small>Runs code mods; the guide for writing one</small></a>
+            </div>
+          </div>
+          <a href="../downloads/">Downloads</a>
+          <a href="../faq/">Questions</a>
+          <a href="../brand/">Brand</a>
+        </nav>
+        <a class="btn btn--primary btn--sm nav__cta" href="../downloads/">Download</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="phero" aria-labelledby="h">
+        <div class="wrap grid">
+          <div class="span-8 phero__text">
+            <h1 class="t-hero" id="h">Code mods for Spiral Knights</h1>
+            <p class="t-lead">
+              Small extras that run inside the game and keep working when it updates: timers, a movable screen, a chat
+              log, emotes that move. They change no file of the game. In trial, for SKradle only.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="https://github.com/SKonstruct/gethooked/tree/main/mods"
+                >See the mods on GitHub</a
+              ><a class="btn" href="../gethooked/">Write your own</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="use" aria-labelledby="use-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="use-h">How to use them.</h2></div>
+          <div class="span-8 stack">
+            <ul class="dl-list">
+              <li><b>Download</b><span>In SKradle, open Mods and choose Code mods. Take one or all of them.</span></li>
+              <li>
+                <b>Switch on</b
+                ><span
+                  >Every mod arrives switched off. It runs only after you switch it on. Updates come by themselves and
+                  never switch anything on.</span
+                >
+              </li>
+              <li>
+                <b>In the game</b
+                ><span
+                  >Type <code>/mods</code> for a window with every switch and setting, and the graphics. Changes count
+                  at once. SKradle lists the chat commands of the mods that are on.</span
+                >
+              </li>
+              <li>
+                <b>Java</b
+                ><span
+                  >They need Java 24 or newer, which SKradle offers to download. Without it the game starts without
+                  them.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="list" aria-labelledby="list-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="list-h">The mods.</h2></div>
+          <div class="span-8 stack">
+            <h3 class="t-sub" style="margin-top: 32px">Time and runs</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Mod list">
+              <table class="table table--named">
+                <thead>
+                  <tr>
+                    <th scope="col">Mod</th>
+                    <th scope="col">What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/place-timer"
+                        >Place timer</a
+                      >
+                    </td>
+                    <td>Shows the name of the level or place you are in and how long you have been there</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/run-splits"
+                        >Run splits</a
+                      >
+                    </td>
+                    <td>
+                      Times every level and the whole run, and keeps your best times; <code>/splits</code> shows them
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/session-summary"
+                        >Session summary</a
+                      >
+                    </td>
+                    <td><code>/session</code>: time played, levels, crowns since the game started</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/loot-tally"
+                        >Loot tally</a
+                      >
+                    </td>
+                    <td>Counts the crowns and items of a run; <code>/loot</code> lists them</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/clock"
+                        >Clock and break reminder</a
+                      >
+                    </td>
+                    <td>The time, and a reminder to take a break</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/idle-timer"
+                        >Idle timer</a
+                      >
+                    </td>
+                    <td>The game logs you off after 30 idle minutes, not after 15</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="t-sub" style="margin-top: 32px">What the screen shows</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Mod list">
+              <table class="table table--named">
+                <thead>
+                  <tr>
+                    <th scope="col">Mod</th>
+                    <th scope="col">What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/screen-layout"
+                        >Screen layout</a
+                      >
+                    </td>
+                    <td>
+                      <code>/layout</code>: move, fade and resize the parts of the screen, the game's windows and your
+                      party's cards; three profiles; the zoom and clearness of the big map and the colour of the maps
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/status-timers"
+                        >Status timers</a
+                      >
+                    </td>
+                    <td>Seconds left on fire, shock and other conditions</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/show-ping"
+                        >Show ping</a
+                      >
+                    </td>
+                    <td>The delay of your connection</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/lockbox-info"
+                        >Lockbox info</a
+                      >
+                    </td>
+                    <td>The text of a lockbox lists what can be inside and how likely it is</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/no-news">No news</a>
+                    </td>
+                    <td>News and event windows no longer open by themselves</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/no-loading-fade"
+                        >No loading fade</a
+                      >
+                    </td>
+                    <td>Loading screens come and go at once</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="t-sub" style="margin-top: 32px">Chat and trading</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Mod list">
+              <table class="table table--named">
+                <thead>
+                  <tr>
+                    <th scope="col">Mod</th>
+                    <th scope="col">What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/chat-log"
+                        >Chat log</a
+                      >
+                    </td>
+                    <td>Saves chat to a file a day; <code>/find</code> searches it</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/trade-watch"
+                        >Trade watch</a
+                      >
+                    </td>
+                    <td>Collects trade lines that mention what you look for; <code>/trades</code> shows them</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/whisper-alert"
+                        >Whisper notifications</a
+                      >
+                    </td>
+                    <td>A notification when somebody whispers while the game is in the background</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/loot-filter"
+                        >Loot filter</a
+                      >
+                    </td>
+                    <td>Hides the "You have obtained" lines you choose</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="t-sub" style="margin-top: 32px">Your knight</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Mod list">
+              <table class="table table--named">
+                <thead>
+                  <tr>
+                    <th scope="col">Mod</th>
+                    <th scope="col">What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/emote-wheel"
+                        >Emote wheel</a
+                      >
+                    </td>
+                    <td>
+                      G opens a ring of places to travel to and one of emotes. 50 emotes move that have no movement in
+                      the game, on every knight, for you only, but not in the Ready Room. With the EmoteWheel Animations
+                      and Music packs among your mods there are dances too
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/holster">Holster</a>
+                    </td>
+                    <td>
+                      A sword on your back or a handgun on your hip; in levels other knights wear what you saw them put
+                      away. Seen only by you
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/knight-book"
+                        >Knight book</a
+                      >
+                    </td>
+                    <td>
+                      <code>/monstrology</code> and <code>/mastery</code>: your own journals of monsters and gear. A
+                      weapon with 25 defeats glows, for you only
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/pandora">Pandora</a>
+                    </td>
+                    <td><code>/pandora</code>: try on any item in the game's preview window</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="t-sub" style="margin-top: 32px">Camera and tools</h3>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Mod list">
+              <table class="table table--named">
+                <thead>
+                  <tr>
+                    <th scope="col">Mod</th>
+                    <th scope="col">What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/free-camera"
+                        >Free camera</a
+                      >
+                    </td>
+                    <td>Hold Ctrl and Shift: drag turns and tilts the camera, the wheel zooms</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/fpv">FPV drone</a>
+                    </td>
+                    <td><code>/fpv</code>: fly a small camera drone while your knight stands still</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="link" href="https://github.com/SKonstruct/gethooked/tree/main/mods/not-admin-panel"
+                        >Not admin panel</a
+                      >
+                    </td>
+                    <td>
+                      F3 saves the map you are on and opens the config and resource editors, F4 shows network statistics
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="fair" aria-labelledby="fair-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="fair-h">Fair play.</h2></div>
+          <div class="span-8 stack">
+            <p>A code mod changes what happens on your own screen, and nothing else.</p>
+            <ul class="dl-list">
+              <li>
+                <b>No advantage</b
+                ><span
+                  >No mod is made to give one. The big map can be drawn larger, for example, but it never shows more of
+                  the level than the game does.</span
+                >
+              </li>
+              <li>
+                <b>No playing for you</b
+                ><span
+                  >Mods cannot make key presses, clicks or moves, and never send chat. An emote or a journey needs your
+                  own click, one for each.</span
+                >
+              </li>
+              <li>
+                <b>No extra traffic</b><span>Mods ask the game's servers for nothing that you did not ask for.</span>
+              </li>
+              <li>
+                <b>Still programs</b
+                ><span
+                  >These are rules with checks behind them, not a sandbox. Switch on only what you trust. Every mod here
+                  is built from its public source.</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="credits" aria-labelledby="credits-h">
+        <div class="wrap grid">
+          <div class="span-4"><h2 class="t-title" id="credits-h">Thanks to.</h2></div>
+          <div class="span-8 stack">
+            <p>The code is new. Several mods are after ideas of others:</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Mods list">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Mods</th>
+                    <th scope="col">After</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Free camera, Lockbox info, Idle timer, No loading fade, Not admin panel</td>
+                    <td>mods by rrrrex</td>
+                  </tr>
+                  <tr>
+                    <td>No news, Show ping, Loot filter</td>
+                    <td>mods by Leego (Spiral Studio)</td>
+                  </tr>
+                  <tr>
+                    <td>Pandora</td>
+                    <td>Pandora by Leego (Spiral Studio)</td>
+                  </tr>
+                  <tr>
+                    <td>Holster, Knight book</td>
+                    <td>Holster and Knight Book by The-Ball</td>
+                  </tr>
+                  <tr>
+                    <td>Screen layout</td>
+                    <td>UI Unbound and Maps Unbound by Chat Jipiti</td>
+                  </tr>
+                  <tr>
+                    <td>Emote wheel, FPV drone</td>
+                    <td>EmoteWheel and FPV Drone by Punch &amp; Vise / Stormy</td>
+                  </tr>
+                  <tr>
+                    <td>Whisper notifications</td>
+                    <td>Desktop Whisper Notifications</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted t-small">The 50 emote clips in Emote wheel are by Punch &amp; Vise / Stormy.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div>
+            <a class="brand" href="../" aria-label="SKonstruct home"
+              ><img src="../brand/icon/logo.svg" alt="" width="17" height="24" /><span>SKonstruct</span></a
+            >
+            <p class="muted t-small" style="margin-top: 16px; max-width: 18rem">Launchers for Spiral Knights.</p>
+          </div>
+          <div>
+            <h2>Projects</h2>
+            <ul>
+              <li><a href="../skapsule/">SKapsule</a></li>
+              <li><a href="../skapsule-nx/">SKapsule-NX</a></li>
+              <li><a href="../skradle/">SKradle</a></li>
+              <li><a href="../skgfx/">skgfx</a></li>
+              <li><a href="../code-mods/">Code mods</a></li>
+              <li><a href="../gethooked/">gethooked</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <ul>
+              <li><a href="../downloads/">Downloads</a></li>
+              <li><a href="../faq/">Questions</a></li>
+              <li><a href="https://dankware.alwaysdata.net/discord">Discord</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Code</h2>
+            <ul>
+              <li><a href="https://github.com/SKonstruct">GitHub</a></li>
+              <li><a href="https://github.com/SKonstruct/SKapsule/issues">Report a bug</a></li>
+              <li><a href="../brand/">Brand</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="../legal/#disclaimer">Disclaimer</a></li>
+              <li><a href="../legal/#privacy">Privacy</a></li>
+              <li><a href="../legal/#licences">Licences</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <p>
+            © 2026 SKonstruct. Unofficial fan project. Not affiliated with Grey Havens. Spiral Knights © Grey Havens,
+            LLC.
+          </p>
+          <p>Spiral Knights art © Grey Havens, LLC</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

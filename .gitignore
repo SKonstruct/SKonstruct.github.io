@@ -13,3 +13,7 @@ node_modules/
 assets/img/skradle-*.webp
 assets/img/cap-*.webp
 assets/img/lang-*.webp
+
+# from scripts/fetch_gethooked.py
+maven/
+gethooked/api/
